@@ -60,7 +60,7 @@ function Home() {
         <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&q=80" alt="Tractor field" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 py-20 w-full">
-          <p className="font-display italic text-accent text-2xl md:text-3xl mb-3">Tractor Import</p>
+          <p className="font-display tracking-widest uppercase text-xs text-accent text-2xl md:text-3xl mb-3">Tractor Import</p>
           <h1 className="font-display font-bold text-5xl md:text-7xl leading-tight max-w-3xl">& Export Worldwide</h1>
           <p className="mt-5 max-w-xl text-white/80">Premium tractors and agricultural machinery shipped to 20+ countries with end-to-end logistics support.</p>
           <a href="#products" className="inline-block mt-8 bg-primary px-7 py-3 rounded-md font-semibold hover:bg-primary/90 transition-all duration-200">Discover More</a>
@@ -173,7 +173,7 @@ function Home() {
                 <div className="absolute inset-0 bg-dark/70" />
                 <div className="relative">
                   <div className="flex gap-0.5 text-accent mb-3">{Array.from({length:5}).map((_,i) => <Star key={i} size={14} fill="currentColor" />)}</div>
-                  <p className="mb-4 italic">"{t.quote}"</p>
+                  <p className="mb-4">"{t.quote}"</p>
                   <p className="font-display text-lg font-semibold">{t.name}</p>
                   <p className="text-xs text-white/70">{t.role}</p>
                 </div>

@@ -77,7 +77,7 @@ function ServicesPage() {
             <button className="w-20 h-20 rounded-full bg-white text-primary grid place-items-center hover:scale-110 transition-all shadow-xl">
               <Play size={28} fill="currentColor" />
             </button>
-            <p className="italic font-display text-accent">Watch our video</p>
+            <p className="font-display tracking-widest uppercase text-xs text-accent">Watch our video</p>
           </div>
         </div>
       </section>
