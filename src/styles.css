@@ -14,8 +14,8 @@
   --color-dark: var(--dark);
   --color-olive: var(--olive);
   --color-whatsapp: #25D366;
-  --font-display: "Barlow Condensed", sans-serif;
-  --font-sans: "Inter", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
 }
 
 :root {
