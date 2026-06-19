@@ -37,7 +37,7 @@ function ContactPage() {
             { bg: "bg-accent text-dark", title: "Address", body: "Trade Zone, JNPT Road, Navi Mumbai, Maharashtra 400707, India" },
           ].map(c => (
             <div key={c.title} className={`${c.bg} rounded-xl p-8 text-white`}>
-              <h3 className="font-display italic text-3xl mb-4">{c.title}</h3>
+              <h3 className="font-display tracking-widest uppercase text-xs text-3xl mb-4">{c.title}</h3>
               <p className="leading-relaxed">{c.body}</p>
             </div>
           ))}
@@ -55,7 +55,7 @@ function ContactPage() {
             </div>
           </div>
           <div className="p-10 md:p-16 bg-background">
-            <p className="text-accent font-display italic">Contact Us</p>
+            <p className="text-accent font-display tracking-widest uppercase text-xs">Contact Us</p>
             <h2 className="font-display text-4xl font-bold mb-8">Write a Message</h2>
             {submitted ? (
               <div className="bg-primary/10 border border-primary text-primary p-6 rounded-md">
