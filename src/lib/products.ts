@@ -1,5 +1,11 @@
 // Centralized product catalog (mock data)
-export type Category = "Tractors" | "Rotavators" | "Ploughs" | "Trailers" | "Implements" | "Harvesters";
+export type Category =
+  | "Tractors"
+  | "Rotavators"
+  | "Ploughs"
+  | "Trailers"
+  | "Implements"
+  | "Harvesters";
 
 export const categories: Category[] = [
   "Tractors",
@@ -47,7 +53,12 @@ export const products: Product[] = [
       { label: "Lifting Capacity", value: "2200 kg" },
       { label: "Fuel Tank", value: "70 L" },
     ],
-    features: ["4WD power steering", "ISO certified cabin", "Heavy-duty hydraulics", "Export ready packing"],
+    features: [
+      "4WD power steering",
+      "ISO certified cabin",
+      "Heavy-duty hydraulics",
+      "Export ready packing",
+    ],
   },
   {
     slug: "john-deere-5050d",
@@ -69,7 +80,12 @@ export const products: Product[] = [
       { label: "Drive", value: "2WD / 4WD" },
       { label: "Lifting Capacity", value: "1800 kg" },
     ],
-    features: ["Reliable 3-cylinder engine", "Wide variety of implements", "Easy maintenance", "Global service network"],
+    features: [
+      "Reliable 3-cylinder engine",
+      "Wide variety of implements",
+      "Easy maintenance",
+      "Global service network",
+    ],
   },
   {
     slug: "sonalika-di-745-iii",
@@ -87,7 +103,12 @@ export const products: Product[] = [
       { label: "Drive", value: "2WD" },
       { label: "Lifting Capacity", value: "1800 kg" },
     ],
-    features: ["Fuel efficient", "Low operating cost", "Sturdy build", "Wide implement compatibility"],
+    features: [
+      "Fuel efficient",
+      "Low operating cost",
+      "Sturdy build",
+      "Wide implement compatibility",
+    ],
   },
   {
     slug: "kubota-mu-4501",
@@ -105,7 +126,12 @@ export const products: Product[] = [
       { label: "Drive", value: "2WD / 4WD" },
       { label: "Lifting Capacity", value: "1640 kg" },
     ],
-    features: ["Compact design", "Japanese reliability", "Smooth hydraulics", "Low noise operation"],
+    features: [
+      "Compact design",
+      "Japanese reliability",
+      "Smooth hydraulics",
+      "Low noise operation",
+    ],
   },
   {
     slug: "maschio-gaspardo-rotavator",

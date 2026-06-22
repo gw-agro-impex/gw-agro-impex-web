@@ -9,7 +9,11 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "G&W Agro Impex — Agriculture Machinery Export Worldwide" },
-      { name: "description", content: "Premium tractors and agriculture machinery exported globally with end-to-end logistics support." },
+      {
+        name: "description",
+        content:
+          "Premium tractors and agriculture machinery exported globally with end-to-end logistics support.",
+      },
     ],
   }),
   component: Home,
@@ -47,7 +51,8 @@ const testimonials = [
   {
     name: "Ahmed Yusuf",
     role: "Farm Owner, Kenya",
-    quote: "G&W Agro Impex delivered our tractors on time, with full customs support. Outstanding service.",
+    quote:
+      "G&W Agro Impex delivered our tractors on time, with full customs support. Outstanding service.",
     image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=500&q=80",
   },
   {
@@ -68,7 +73,7 @@ function Home() {
   return (
     <>
       {/* 1. Hero — video showing worldwide shipment */}
-      <section className="relative min-h-[88vh] flex items-center text-white overflow-hidden">
+      <section className="relative min-h-[88vh] flex items-center text-white">
         <video
           autoPlay
           muted
@@ -81,21 +86,27 @@ function Home() {
         </video>
         <div className="absolute inset-0 bg-gradient-to-r from-dark/85 via-dark/60 to-dark/30" />
         <div className="relative z-10 max-w-7xl mx-auto px-4 py-20 w-full">
-          <p className="font-display tracking-[0.3em] uppercase text-xs text-accent mb-4">
+          <p className="font-heading tracking-[0.3em] uppercase text-xs text-accent mb-4">
             G&amp;W Agro Impex Pvt. Ltd.
           </p>
-          <h1 className="font-display font-bold text-5xl md:text-7xl leading-[1.05] max-w-4xl">
+          <h1 className="font-heading font-bold text-3xl sm:text-5xl md:text-7xl leading-[1.05] max-w-4xl">
             Agriculture Machinery <span className="text-accent">Export</span> Worldwide
           </h1>
           <p className="mt-6 max-w-xl text-white/85 text-lg">
-            Premium tractors and farm machinery shipped from India to 20+ countries — with end-to-end
-            logistics, customs and after-sales support.
+            Premium tractors and farm machinery shipped from India to 20+ countries — with
+            end-to-end logistics, customs and after-sales support.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/products" className="inline-flex items-center gap-2 bg-primary px-7 py-3.5 rounded-md font-semibold hover:bg-primary/90 transition-all duration-200">
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-2 bg-primary px-7 py-3.5 rounded-md font-semibold hover:bg-primary/90 transition-all duration-200"
+            >
               Explore Products <ArrowRight size={18} />
             </Link>
-            <Link to="/contact" className="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/30 px-7 py-3.5 rounded-md font-semibold hover:bg-white/20 transition-all">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/30 px-7 py-3.5 rounded-md font-semibold hover:bg-white/20 transition-all"
+            >
               Get a Quote
             </Link>
           </div>
@@ -109,7 +120,7 @@ function Home() {
             ].map(({ Icon, label }) => (
               <div key={label} className="flex items-center gap-3 p-5">
                 <Icon className="text-primary shrink-0" size={26} />
-                <p className="font-display text-base md:text-lg font-semibold">{label}</p>
+                <p className="font-heading text-base md:text-lg font-semibold">{label}</p>
               </div>
             ))}
           </div>
@@ -120,8 +131,10 @@ function Home() {
       <section className="pt-32 pb-24 bg-background">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <p className="text-accent font-display tracking-[0.3em] uppercase text-xs mb-3">Welcome</p>
-            <h2 className="font-display text-4xl md:text-5xl font-bold mb-5">
+            <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-3">
+              Welcome
+            </p>
+            <h2 className="font-heading text-4xl md:text-5xl font-bold mb-5">
               Welcome to <span className="text-primary">G&amp;W Agro Impex</span>
             </h2>
             <p className="text-muted-foreground">
@@ -142,8 +155,10 @@ function Home() {
               />
             </div>
             <div>
-              <p className="text-accent font-display tracking-[0.3em] uppercase text-xs mb-3">About Us</p>
-              <h3 className="font-display text-3xl md:text-4xl font-bold mb-5 leading-tight">
+              <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-3">
+                About Us
+              </p>
+              <h3 className="font-heading text-3xl md:text-4xl font-bold mb-5 leading-tight">
                 Global Expertise, Local Excellence
               </h3>
               <p className="text-muted-foreground mb-4">
@@ -169,7 +184,10 @@ function Home() {
                   </li>
                 ))}
               </ul>
-              <Link to="/products" className="inline-flex items-center gap-2 bg-primary text-white font-semibold px-7 py-3 rounded-md hover:bg-primary/90 transition-all">
+              <Link
+                to="/products"
+                className="inline-flex items-center gap-2 bg-primary text-white font-semibold px-7 py-3 rounded-md hover:bg-primary/90 transition-all"
+              >
                 Read More <ArrowRight size={16} />
               </Link>
             </div>
@@ -181,10 +199,12 @@ function Home() {
       <section className="py-24 bg-muted">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-14">
-            <p className="text-accent font-display tracking-[0.3em] uppercase text-xs mb-3">What We Export</p>
-            <h2 className="font-display text-4xl md:text-5xl font-bold">Product Categories</h2>
+            <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-3">
+              What We Export
+            </p>
+            <h2 className="font-heading text-4xl md:text-5xl font-bold">Product Categories</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
             {productCategories.map((c) => (
               <Link
                 key={c.name}
@@ -198,7 +218,7 @@ function Home() {
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>
-                <h3 className="font-display text-xl font-semibold group-hover:text-primary transition-colors">
+                <h3 className="font-heading text-xl font-semibold group-hover:text-primary transition-colors">
                   {c.name}
                 </h3>
                 <p className="text-sm text-accent mt-2 inline-flex items-center gap-1">
@@ -215,10 +235,15 @@ function Home() {
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
             <div>
-              <p className="text-accent font-display tracking-[0.3em] uppercase text-xs mb-3">Featured</p>
-              <h2 className="font-display text-4xl md:text-5xl font-bold">Our Products</h2>
+              <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-3">
+                Featured
+              </p>
+              <h2 className="font-heading text-4xl md:text-5xl font-bold">Our Products</h2>
             </div>
-            <Link to="/products" className="inline-flex items-center gap-2 text-primary font-semibold hover:text-accent transition-all">
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-2 text-primary font-semibold hover:text-accent transition-all"
+            >
               View All Products <ArrowRight size={16} />
             </Link>
           </div>
@@ -239,14 +264,23 @@ function Home() {
 
       {/* 5. Full-width CTA */}
       <section className="relative py-24 text-white text-center">
-        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600&q=80" alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <img
+          src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600&q=80"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+        />
         <div className="absolute inset-0 bg-dark/75" />
         <div className="relative z-10 max-w-3xl mx-auto px-4">
-          <p className="text-accent font-display tracking-[0.3em] uppercase text-xs mb-3">Export With Confidence</p>
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-6">
+          <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-3">
+            Export With Confidence
+          </p>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold mb-6">
             Powering Agriculture Across Borders
           </h2>
-          <Link to="/contact" className="inline-block bg-primary px-7 py-3.5 rounded-md font-semibold hover:bg-primary/90 transition-all">
+          <Link
+            to="/contact"
+            className="inline-block bg-primary px-7 py-3.5 rounded-md font-semibold hover:bg-primary/90 transition-all"
+          >
             Get In Touch
           </Link>
         </div>
@@ -259,20 +293,26 @@ function Home() {
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <p className="text-accent font-display tracking-[0.3em] uppercase text-xs mb-3">Testimonials</p>
-            <h2 className="font-display text-4xl md:text-5xl font-bold">What Clients Say</h2>
+            <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-3">
+              Testimonials
+            </p>
+            <h2 className="font-heading text-4xl md:text-5xl font-bold">What Clients Say</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {testimonials.map((t) => (
               <div
                 key={t.name}
                 className="relative rounded-2xl overflow-hidden min-h-[320px] text-white p-7 flex flex-col justify-end"
               >
-                <img src={t.image} alt={t.name} className="absolute inset-0 w-full h-full object-cover" />
+                <img
+                  src={t.image}
+                  alt={t.name}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/70 to-dark/20" />
                 <div className="relative">
                   <p className="mb-4 text-white/90">"{t.quote}"</p>
-                  <p className="font-display text-lg font-semibold">{t.name}</p>
+                  <p className="font-heading text-lg font-semibold">{t.name}</p>
                   <p className="text-xs text-accent">{t.role}</p>
                 </div>
               </div>
@@ -284,8 +324,12 @@ function Home() {
       {/* 8. Brand strip above footer */}
       <div className="bg-background pt-4">
         <div className="text-center pb-6">
-          <p className="text-accent font-display tracking-[0.3em] uppercase text-xs mb-2">Our Brands</p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold">Trusted Manufacturers We Work With</h2>
+          <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-2">
+            Our Brands
+          </p>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold">
+            Trusted Manufacturers We Work With
+          </h2>
         </div>
       </div>
       <PartnerMarquee />

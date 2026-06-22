@@ -8,7 +8,11 @@ export const Route = createFileRoute("/products")({
   head: () => ({
     meta: [
       { title: "Our Products — G&W Agro Impex" },
-      { name: "description", content: "Browse tractors, rotavators, ploughs, trailers and farm implements exported worldwide by G&W Agro Impex." },
+      {
+        name: "description",
+        content:
+          "Browse tractors, rotavators, ploughs, trailers and farm implements exported worldwide by G&W Agro Impex.",
+      },
     ],
   }),
   component: ProductsPage,
@@ -31,7 +35,7 @@ function ProductsPage() {
 
   const Sidebar = (
     <aside className="bg-background border border-border rounded-2xl p-6">
-      <h3 className="font-display text-lg font-bold mb-4 flex items-center gap-2">
+      <h3 className="font-heading text-lg font-bold mb-4 flex items-center gap-2">
         <Filter size={18} className="text-primary" /> Categories
       </h3>
       <ul className="space-y-1">
@@ -74,9 +78,14 @@ function ProductsPage() {
         <div className="absolute inset-0 bg-dark/70" />
         <div className="relative z-10">
           <p className="text-xs tracking-[0.3em] text-white/80">
-            <Link to="/" className="hover:text-accent">HOME</Link> / <span className="text-accent">OUR PRODUCTS</span>
+            <Link to="/" className="hover:text-accent">
+              HOME
+            </Link>{" "}
+            / <span className="text-accent">OUR PRODUCTS</span>
           </p>
-          <h1 className="font-display text-5xl md:text-6xl font-bold mt-2">Our Products</h1>
+          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold mt-2">
+            Our Products
+          </h1>
         </div>
       </section>
 
@@ -98,10 +107,13 @@ function ProductsPage() {
           {/* Mobile drawer */}
           {mobileFilterOpen && (
             <div className="fixed inset-0 z-50 lg:hidden">
-              <div className="absolute inset-0 bg-black/50" onClick={() => setMobileFilterOpen(false)} />
+              <div
+                className="absolute inset-0 bg-black/50"
+                onClick={() => setMobileFilterOpen(false)}
+              />
               <div className="absolute left-0 top-0 bottom-0 w-80 max-w-[85vw] bg-background p-4 overflow-y-auto">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-display text-lg font-bold">Filter</h3>
+                  <h3 className="font-heading text-lg font-bold">Filter</h3>
                   <button onClick={() => setMobileFilterOpen(false)} aria-label="Close">
                     <X />
                   </button>
@@ -117,7 +129,12 @@ function ProductsPage() {
               <p className="text-sm text-muted-foreground">
                 Showing <span className="font-semibold text-foreground">{filtered.length}</span>{" "}
                 {filtered.length === 1 ? "product" : "products"}
-                {active !== "All" && <> in <span className="font-semibold text-primary">{active}</span></>}
+                {active !== "All" && (
+                  <>
+                    {" "}
+                    in <span className="font-semibold text-primary">{active}</span>
+                  </>
+                )}
               </p>
             </div>
             {filtered.length === 0 ? (

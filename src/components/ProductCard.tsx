@@ -35,7 +35,7 @@ export function ProductCard({
           </span>
         )}
         <Link to="/products/$slug" params={{ slug }}>
-          <h3 className="font-display text-lg font-semibold mb-2 hover:text-primary transition-colors">
+          <h3 className="font-heading text-lg font-semibold mb-2 hover:text-primary transition-colors">
             {name}
           </h3>
         </Link>
