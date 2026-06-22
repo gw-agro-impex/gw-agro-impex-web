@@ -1,11 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { Check, Send, ArrowLeft, Truck, ShieldCheck, Globe } from "lucide-react";
-import { getProduct, sortedProducts } from "../lib/products";
+import { getProduct, sortedProducts, type Product } from "../lib/products";
 import { ProductCard } from "../components/ProductCard";
 
 export const Route = createFileRoute("/products/$slug")({
-  loader: ({ params }) => {
+  loader: ({ params }): { product: Product } => {
     const product = getProduct(params.slug);
     if (!product) throw notFound();
     return { product };
