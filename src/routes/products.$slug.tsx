@@ -13,15 +13,20 @@ export const Route = createFileRoute("/products/$slug")({
   head: ({ loaderData }) => ({
     meta: [
       { title: `${loaderData?.product.name ?? "Product"} — G&W Agro Impex` },
-      { name: "description", content: loaderData?.product.shortDesc ?? "Agriculture machinery export" },
+      {
+        name: "description",
+        content: loaderData?.product.shortDesc ?? "Agriculture machinery export",
+      },
     ],
   }),
   component: ProductDetail,
   notFoundComponent: () => (
     <div className="min-h-[60vh] grid place-items-center text-center px-4">
       <div>
-        <h1 className="font-display text-4xl font-bold mb-3">Product not found</h1>
-        <Link to="/products" className="text-primary hover:text-accent">← Back to products</Link>
+        <h1 className="font-heading text-4xl font-bold mb-3">Product not found</h1>
+        <Link to="/products" className="text-primary hover:text-accent">
+          ← Back to products
+        </Link>
       </div>
     </div>
   ),
@@ -39,9 +44,13 @@ function ProductDetail() {
       {/* Breadcrumb */}
       <div className="bg-muted border-b border-border">
         <div className="max-w-7xl mx-auto px-4 py-4 text-sm text-muted-foreground flex items-center gap-2">
-          <Link to="/" className="hover:text-primary">Home</Link>
+          <Link to="/" className="hover:text-primary">
+            Home
+          </Link>
           <span>/</span>
-          <Link to="/products" className="hover:text-primary">Products</Link>
+          <Link to="/products" className="hover:text-primary">
+            Products
+          </Link>
           <span>/</span>
           <span className="text-foreground">{product.name}</span>
         </div>
@@ -80,12 +89,12 @@ function ProductDetail() {
             <span className="inline-block text-xs tracking-[0.25em] uppercase font-semibold text-accent mb-3">
               {product.category} · {product.brand}
             </span>
-            <h1 className="font-display text-3xl md:text-4xl font-bold mb-4">{product.name}</h1>
+            <h1 className="font-heading text-3xl md:text-4xl font-bold mb-4">{product.name}</h1>
             <p className="text-muted-foreground leading-relaxed mb-6">{product.description}</p>
 
             {/* Key features */}
             <div className="bg-muted rounded-xl p-5 mb-6">
-              <h3 className="font-display font-bold text-sm uppercase tracking-widest mb-3 text-foreground/80">
+              <h3 className="font-heading font-bold text-sm uppercase tracking-widest mb-3 text-foreground/80">
                 Key Features
               </h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -136,7 +145,7 @@ function ProductDetail() {
       {/* Specifications */}
       <section className="py-16 bg-muted">
         <div className="max-w-5xl mx-auto px-4">
-          <h2 className="font-display text-3xl md:text-4xl font-bold mb-8">Specifications</h2>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold mb-8">Specifications</h2>
           <div className="bg-background rounded-2xl overflow-hidden border border-border">
             <table className="w-full">
               <tbody>
@@ -156,7 +165,7 @@ function ProductDetail() {
       {related.length > 0 && (
         <section className="py-16 bg-background">
           <div className="max-w-7xl mx-auto px-4">
-            <h2 className="font-display text-3xl font-bold mb-8">Related Products</h2>
+            <h2 className="font-heading text-3xl font-bold mb-8">Related Products</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {related.map((p) => (
                 <ProductCard
@@ -174,7 +183,10 @@ function ProductDetail() {
       )}
 
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <Link to="/products" className="inline-flex items-center gap-2 text-primary hover:text-accent">
+        <Link
+          to="/products"
+          className="inline-flex items-center gap-2 text-primary hover:text-accent"
+        >
           <ArrowLeft size={16} /> Back to all products
         </Link>
       </div>

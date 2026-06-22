@@ -13,40 +13,58 @@
   --color-border: var(--border);
   --color-dark: var(--dark);
   --color-olive: var(--olive);
-  --color-whatsapp: #25D366;
-  --font-display: "Space Grotesk", sans-serif;
+  --color-whatsapp: #25d366;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
   --font-sans: "DM Sans", sans-serif;
 }
 
 :root {
   --background: #ffffff;
   --foreground: #1c1c1c;
-  --primary: #2E7D32;
-  --accent: #F9A825;
-  --muted: #F9F9F9;
+  --primary: #2e7d32;
+  --accent: #f9a825;
+  --muted: #f9f9f9;
   --muted-foreground: #6b6b6b;
   --border: #e5e5e5;
-  --dark: #1C1C1C;
-  --olive: #558B2F;
+  --dark: #1c1c1c;
+  --olive: #558b2f;
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
+  * {
+    border-color: var(--color-border);
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
   }
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
     letter-spacing: -0.02em;
     font-feature-settings: "ss01";
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-body);
   }
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 .animate-marquee {
   animation: marquee 25s linear infinite;

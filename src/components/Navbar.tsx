@@ -5,8 +5,8 @@ import logo from "../assets/gw-logo.asset.json";
 
 const links = [
   { to: "/", label: "Home" },
+  // { to: "/services", label: "Services" },
   { to: "/products", label: "Our Products" },
-  { to: "/services", label: "Services" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -18,8 +18,10 @@ export function Navbar() {
         <Link to="/" className="flex items-center gap-3">
           <img src={logo.url} alt="G&W Agro Impex" className="h-12 w-auto" />
           <div className="hidden sm:block leading-tight">
-            <span className="block font-display font-bold text-lg text-primary">G&amp;W Agro Impex</span>
-            <span className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Private Limited</span>
+            <span className="block font-heading font-bold text-lg text-primary">
+              G&amp;W Agro Impex
+            </span>
+            {/* <span className="block text-[10px] tracking-[0.2em] uppercase text-muted-foreground">Private Limited</span> */}
           </div>
         </Link>
         <nav className="hidden lg:flex items-center gap-8">
@@ -53,13 +55,20 @@ export function Navbar() {
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="py-2 font-medium"
+                className="py-3 font-medium"
                 activeProps={{ className: "text-primary" }}
                 activeOptions={{ exact: l.to === "/" }}
               >
                 {l.label}
               </Link>
             ))}
+            <Link
+              to="/contact"
+              onClick={() => setOpen(false)}
+              className="mt-1 bg-primary text-white font-medium px-5 py-2.5 rounded-md text-center hover:bg-primary/90 transition-all"
+            >
+              Get a Quote
+            </Link>
           </div>
         </div>
       )}
