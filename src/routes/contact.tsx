@@ -5,8 +5,8 @@ import { MapPin } from "lucide-react";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — AgriForce Tractors" },
-      { name: "description", content: "Contact AgriForce Tractors in Mumbai, India for tractor import, export, and machinery enquiries." },
+      { title: "Contact — G&W Agro Impex" },
+      { name: "description", content: "Contact G&W Agro Impex in Mumbai, India for agriculture machinery export enquiries." },
     ],
   }),
   component: ContactPage,
@@ -32,8 +32,8 @@ function ContactPage() {
       <section className="py-20 bg-background">
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { bg: "bg-primary", title: "About", body: "We are a global tractor import/export company based in Mumbai, India, serving 20+ countries." },
-            { bg: "bg-olive", title: "Contact", body: "+91 98765 43210 / info@agriforcetractors.com / Mon–Sat: 9:00 AM – 6:00 PM IST" },
+            { bg: "bg-primary", title: "About", body: "G&W Agro Impex Pvt. Ltd. is a global agriculture machinery export company based in Mumbai, India, serving 20+ countries." },
+            { bg: "bg-olive", title: "Contact", body: "+91 98765 43210 / info@gwagroimpex.com / Mon–Sat: 9:00 AM – 6:00 PM IST" },
             { bg: "bg-accent text-dark", title: "Address", body: "Trade Zone, JNPT Road, Navi Mumbai, Maharashtra 400707, India" },
           ].map(c => (
             <div key={c.title} className={`${c.bg} rounded-xl p-8 text-white`}>

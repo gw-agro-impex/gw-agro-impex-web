@@ -8,16 +8,16 @@ import { CTABanner } from "../components/CTABanner";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — AgriForce Tractors" },
-      { name: "description", content: "Tractor import, export, spare parts supply, and global logistics services." },
+      { title: "Services — G&W Agro Impex" },
+      { name: "description", content: "Tractor export, spare parts supply, and global logistics services from G&W Agro Impex." },
     ],
   }),
   component: ServicesPage,
 });
 
 const services = [
-  { title: "Tractor Import", image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80", Icon: Ship },
-  { title: "Tractor Export", image: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=600&q=80", Icon: Truck },
+  { title: "Tractor Export", image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=600&q=80", Icon: Ship },
+  { title: "Machinery Export", image: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=600&q=80", Icon: Truck },
   { title: "Spare Parts Supply", image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80", Icon: Wrench },
   { title: "Logistics & Customs", image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=600&q=80", Icon: Package },
 ];
