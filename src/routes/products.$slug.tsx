@@ -28,7 +28,7 @@ export const Route = createFileRoute("/products/$slug")({
 });
 
 function ProductDetail() {
-  const { product } = Route.useLoaderData();
+  const { product } = Route.useLoaderData() as { product: Product };
   const [activeImg, setActiveImg] = useState(0);
   const related = sortedProducts
     .filter((p) => p.category === product.category && p.slug !== product.slug)
