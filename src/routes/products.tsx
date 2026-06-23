@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Filter, X } from "lucide-react";
 import { ProductCard } from "../components/ProductCard";
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/products")({
 });
 
 function ProductsPage() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [active, setActive] = useState<Category | "All">("All");
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
@@ -32,6 +33,8 @@ function ProductsPage() {
     for (const c of categories) map[c] = sortedProducts.filter((p) => p.category === c).length;
     return map;
   }, []);
+
+  if (pathname.startsWith("/products/")) return <Outlet />;
 
   const Sidebar = (
     <aside className="bg-background border border-border rounded-2xl p-6">

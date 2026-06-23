@@ -1,283 +1,388 @@
-// Centralized product catalog (mock data)
 export type Category =
-  | "Tractors"
-  | "Rotavators"
-  | "Ploughs"
-  | "Trailers"
-  | "Implements"
-  | "Harvesters";
+  | "Excavators"
+  | "Backhoe / Wheel Loader"
+  | "Tractors | Attachments"
+  | "Skid Steer"
+  | "Generators / Engine";
 
-export const categories: Category[] = [
-  "Tractors",
-  "Rotavators",
-  "Ploughs",
-  "Trailers",
-  "Implements",
-  "Harvesters",
-];
+export type SubModel = {
+  name: string;
+  specifications: Record<string, string | number>;
+  idealFor?: string;
+};
 
-export interface Product {
+export type Product = {
   slug: string;
   name: string;
+  fullTitle: string;
+  model?: string;
   category: Category;
-  brand: string;
-  shortDesc: string;
-  description: string;
-  // TODO: Replace with actual tractor/product image
   image: string;
-  gallery: string[];
-  specs: { label: string; value: string }[];
-  features: string[];
-}
+  shortDesc: string;
+  description?: string;
+  idealFor?: string;
+  features?: string[];
+  specifications?: Record<string, string | number>;
+  subModels?: SubModel[];
+};
+
+export const categories: Category[] = [
+  "Tractors | Attachments",
+  "Excavators",
+  "Backhoe / Wheel Loader",
+  "Skid Steer",
+  "Generators / Engine",
+];
 
 export const products: Product[] = [
+  // ─── Excavators ────────────────────────────────────────────────────────────
   {
-    slug: "mahindra-novo-655-di",
-    name: "Mahindra Novo 655 DI",
-    category: "Tractors",
-    brand: "Mahindra",
-    shortDesc: "65 HP heavy-duty 4WD tractor built for demanding field operations.",
-    description:
-      "The Mahindra Novo 655 DI is a powerful 65 HP tractor engineered for heavy-duty agricultural and commercial applications. With its advanced transmission and superior fuel efficiency, it delivers exceptional performance across all terrains.",
-    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80",
-    gallery: [
-      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1000&q=80",
-      "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1000&q=80",
-      "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1000&q=80",
-    ],
-    specs: [
-      { label: "Engine Power", value: "65 HP" },
-      { label: "Cylinders", value: "4" },
-      { label: "Transmission", value: "Synchromesh" },
-      { label: "Drive", value: "4WD" },
-      { label: "Lifting Capacity", value: "2200 kg" },
-      { label: "Fuel Tank", value: "70 L" },
-    ],
+    slug: "cat-323d3",
+    name: "Caterpillar 323D3",
+    fullTitle: "Brand new Caterpillar 323D3",
+    model: "Caterpillar 323D3 Hydraulic Excavator",
+    category: "Excavators",
+    image: "/products/cat-323d3.jpg",
+    shortDesc: "Powerful medium excavator built for high productivity, greater efficiency, and lower operating cost.",
+    description: "A powerful medium-excavator built for high productivity, greater efficiency, and lower operating cost.",
     features: [
-      "4WD power steering",
-      "ISO certified cabin",
-      "Heavy-duty hydraulics",
-      "Export ready packing",
+      "Efficient electro-hydraulic system",
+      "Fuel-saving eco mode",
+      "Heavy-duty structure & comfortable cab",
     ],
+    specifications: {
+      "Engine": "Cat C7.1 turbocharged diesel (~142 HP / 106 kW)",
+      "Operating Weight": "~22,600 kg",
+      "Max Digging Depth": "~6,300 mm",
+      "Reach at Ground Level": "~9,470 mm",
+      "Bucket Capacity": "~1.20 m³ severe-duty",
+      "Hydraulic Flow": "~429 L/min",
+    },
   },
   {
-    slug: "john-deere-5050d",
-    name: "John Deere 5050D",
-    category: "Tractors",
-    brand: "John Deere",
-    shortDesc: "50 HP versatile tractor with proven reliability and global support.",
-    description:
-      "John Deere 5050D combines smart design with rugged performance. Ideal for medium to large farms, it offers superior pulling power and excellent fuel economy for daily field work.",
-    image: "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=800&q=80",
-    gallery: [
-      "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=1000&q=80",
-      "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1000&q=80",
-    ],
-    specs: [
-      { label: "Engine Power", value: "50 HP" },
-      { label: "Cylinders", value: "3" },
-      { label: "Transmission", value: "Collarshift" },
-      { label: "Drive", value: "2WD / 4WD" },
-      { label: "Lifting Capacity", value: "1800 kg" },
-    ],
+    slug: "cat-320gc",
+    name: "Caterpillar 320GC",
+    fullTitle: "Brand new Caterpillar 320GC",
+    model: "Caterpillar 320GC",
+    category: "Excavators",
+    image: "/products/cat-320gc.jpg",
+    shortDesc: "Reliable medium excavator optimized for general digging, loading, and site work with excellent fuel efficiency.",
+    description: "Reliable medium excavator optimized for general digging, loading, and site work with good fuel efficiency and lower maintenance cost.",
     features: [
-      "Reliable 3-cylinder engine",
-      "Wide variety of implements",
-      "Easy maintenance",
-      "Global service network",
+      "Efficient electro-hydraulic system",
+      "Fuel-saving modes",
+      "Durable medium excavator design",
     ],
+    specifications: {
+      "Engine": "Cat® C4.4 turbo diesel (~143–146 HP / ~107–109 kW)",
+      "Operating Weight": "~20,400–22,000 kg",
+      "Max Digging Depth": "~6.6–6.7 m",
+      "Bucket Capacity": "~1.0 m³",
+      "Hydraulic Flow": "~429–442 L/min",
+    },
+  },
+
+  // ─── Backhoe / Wheel Loader ─────────────────────────────────────────────────
+  {
+    slug: "jcb-3cx-pro",
+    name: "JCB 3CX Pro",
+    fullTitle: "Brand New JCB 3CX PRO",
+    model: "JCB 3CX Pro (Hammer & Bi-Directional Pipework Fitted)",
+    category: "Backhoe / Wheel Loader",
+    image: "/products/jcb-3cx-pro.jpg",
+    shortDesc: "Heavy-duty backhoe for excavation, loading, and construction work — with hammer and bi-directional pipework.",
+    description: "Ideal for heavy-duty excavation, loading, and construction work.",
+    features: ["DualDrive", "High breakout force", "Comfortable cab"],
+    specifications: {
+      "Engine": "JCB 4-cyl turbo diesel",
+      "Power": "~92 HP",
+      "Drive": "4WD",
+      "Transmission": "Powershift with TorqueLock",
+      "Max Digging Depth": "~5.4 m",
+      "Max Reach": "~7.1 m (with extendable dipper)",
+      "Loader Bucket Capacity": "~1.0–1.3 m³",
+      "Top Speed": "~40 km/h",
+    },
   },
   {
-    slug: "sonalika-di-745-iii",
-    name: "Sonalika DI 745 III",
-    category: "Tractors",
-    brand: "Sonalika",
-    shortDesc: "47 HP economical workhorse for smallholder farms.",
-    description:
-      "The Sonalika DI 745 III delivers powerful performance at a competitive price, making it a top choice for export markets that demand reliability without compromise.",
-    image: "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=800&q=80",
-    gallery: ["https://images.unsplash.com/photo-1560493676-04071c5f467b?w=1000&q=80"],
-    specs: [
-      { label: "Engine Power", value: "47 HP" },
-      { label: "Cylinders", value: "3" },
-      { label: "Drive", value: "2WD" },
-      { label: "Lifting Capacity", value: "1800 kg" },
-    ],
+    slug: "jcb-3dx-plus-super",
+    name: "JCB 3DX Plus / Super",
+    fullTitle: "Brand new JCB 3DX Plus / Super (2WD / 4WD)",
+    category: "Backhoe / Wheel Loader",
+    image: "/products/jcb-3dx-plus-super.jpg",
+    shortDesc: "Versatile backhoe loader in 2WD & 4WD variants with fuel-saving eco modes and ROPS/FOPS cab.",
     features: [
-      "Fuel efficient",
-      "Low operating cost",
-      "Sturdy build",
-      "Wide implement compatibility",
+      "ROPS/FOPS cab",
+      "Multiple working modes",
+      "Robust boom & dipper design",
+    ],
+    subModels: [
+      {
+        name: "JCB 3DX PLUS",
+        specifications: {
+          "Drive": "Available in 2WD & 4WD",
+          "Engine": "JCB Stage 5-430 turbo diesel (~55 kW / 74 HP)",
+          "Torque": "~440 Nm",
+          "Max Digging Depth": "~4.77 m",
+          "Loader Bucket": "~1.1 m³ GP",
+          "Fuel Efficiency": "Up to ~12% improved (Auto Stop/Idle & Eco modes)",
+        },
+      },
+      {
+        name: "JCB 3DX Super",
+        specifications: {
+          "Drive": "4WD standard",
+          "Engine": "JCB Stage 5-430 turbo diesel (~55 kW / 74 HP)",
+          "Torque": "~440 Nm",
+          "Max Digging Depth": "~5.05 m",
+          "Loader Bucket": "~1.0 m³ (6-in-1 multipurpose)",
+          "Dump Height": "~2.93 m",
+        },
+      },
     ],
   },
   {
-    slug: "kubota-mu-4501",
-    name: "Kubota MU 4501",
-    category: "Tractors",
-    brand: "Kubota",
-    shortDesc: "45 HP compact tractor with Japanese precision engineering.",
-    description:
-      "Kubota MU 4501 brings Japanese build quality to global farms. Compact, agile, and incredibly fuel-efficient, perfect for orchards and row-crop operations.",
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80",
-    gallery: ["https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1000&q=80"],
-    specs: [
-      { label: "Engine Power", value: "45 HP" },
-      { label: "Cylinders", value: "4" },
-      { label: "Drive", value: "2WD / 4WD" },
-      { label: "Lifting Capacity", value: "1640 kg" },
+    slug: "cat-424-backhoe",
+    name: "Caterpillar 424 Backhoe",
+    fullTitle: "Brand new Caterpillar 424 4WD Backhoe",
+    model: "Caterpillar 424 4WD Backhoe Loader",
+    category: "Backhoe / Wheel Loader",
+    image: "/products/cat-424-backhoe.jpg",
+    shortDesc: "Reliable 70 HP backhoe loader with strong digging performance, efficient hydraulics, and all-round site capability.",
+    description: "Reliable backhoe loader with strong digging performance, efficient hydraulics, and all-round site capability.",
+    specifications: {
+      "Engine": "Cat C3.6 diesel (BS-V)",
+      "Power": "~70 HP @ 2200 rpm",
+      "Torque": "~424 Nm",
+      "Operating Weight": "~8,045 kg",
+      "Loader Bucket": "~1.0 m³",
+      "Max Dump Height": "~2.77 m",
+      "Max Dig Depth": "~4.7 m",
+      "Backhoe Reach": "~5.6 m",
+      "Drive": "4WD",
+      "Top Speed": "~40 km/h",
+    },
+  },
+
+  // ─── Tractors | Attachments ─────────────────────────────────────────────────
+  {
+    slug: "jd-5130m",
+    name: "John Deere 5130M",
+    fullTitle: "Brand new John Deere 5130M",
+    category: "Tractors | Attachments",
+    image: "/products/jd-5130m.jpg",
+    shortDesc: "130 HP premium 4WD tractor with AC cabin and advanced hydraulics — built for large farms and export markets.",
+    idealFor: "Large farms, export markets, professional operations",
+    specifications: {
+      "Engine Power": "~130 HP",
+      "Drive": "4WD",
+      "Transmission": "PowerQuad / AutoQuad (options)",
+      "Cabin": "Premium enclosed cabin with AC",
+      "Hydraulics": "Advanced high-capacity system",
+    },
+  },
+  {
+    slug: "jd-5075e",
+    name: "John Deere 5075E PowerTech",
+    fullTitle: "Brand new John Deere 5075E PowerTech",
+    category: "Tractors | Attachments",
+    image: "/products/jd-5075e.jpg",
+    shortDesc: "75 HP commercial tractor with 2WD/4WD, high oil-flow hydraulics, and optional Power Reverser transmission.",
+    idealFor: "Commercial farming, heavy implements",
+    specifications: {
+      "Engine Power": "~75 HP",
+      "Drive": "2WD / 4WD",
+      "Transmission": "9F + 3R / 12F + 12R (Power Reverser – optional)",
+      "Hydraulics": "Heavy-duty with high oil flow",
+      "PTO": "540 / 540E",
+    },
+  },
+  {
+    slug: "jd-5405",
+    name: "John Deere 5405",
+    fullTitle: "Brand New John Deere 5405 / 5405 AC Cabin",
+    category: "Tractors | Attachments",
+    image: "/products/jd-5405.jpg",
+    shortDesc: "63 HP workhorse with loader-ready hydraulics and optional factory AC cabin for all-weather comfort.",
+    idealFor: "Agriculture, haulage, loader operations",
+    specifications: {
+      "Engine Power": "~63 HP",
+      "Drive": "2WD / 4WD (optional)",
+      "Transmission": "Collarshift / SyncShuttle",
+      "Hydraulics": "High-lift capacity — suitable for loaders & implements",
+      "PTO": "540 RPM",
+    },
+  },
+  {
+    slug: "jd-5210",
+    name: "John Deere 5210",
+    fullTitle: "Brand new John Deere 5210",
+    category: "Tractors | Attachments",
+    image: "/products/jd-5210.jpg",
+    shortDesc: "50 HP utility tractor with 2WD/4WD options — ideal for orchard work and general agriculture.",
+    idealFor: "Utility farming, orchard & general agriculture",
+    specifications: {
+      "Engine Power": "~50 HP",
+      "Drive": "2WD / 4WD",
+      "Transmission": "8F + 4R",
+      "PTO": "540 RPM",
+    },
+  },
+  {
+    slug: "mf-245-di",
+    name: "Massey Ferguson MF 245 DI",
+    fullTitle: "Brand new Massey Ferguson MF 245 DI",
+    category: "Tractors | Attachments",
+    image: "/products/mf-245-di.jpg",
+    shortDesc: "46 HP 2WD tractor known for reliability and ease of maintenance — suited for general farming and transport.",
+    idealFor: "General farming & transport",
+    specifications: {
+      "Engine Power": "~46 HP",
+      "Drive": "2WD",
+      "Engine Details": "Reliable & easy to maintain",
+    },
+  },
+  {
+    slug: "mf-241-di",
+    name: "Massey Ferguson MF 241 DI",
+    fullTitle: "Brand new Massey Ferguson MF 241 DI",
+    category: "Tractors | Attachments",
+    image: "/products/mf-241-di.jpg",
+    shortDesc: "42 HP 2WD tractor with low operating cost — dependable daily driver for medium-farm operations.",
+    idealFor: "Medium farms, daily agricultural use",
+    specifications: {
+      "Engine Power": "~42 HP",
+      "Drive": "2WD",
+      "Fuel Efficiency": "Low operating cost",
+    },
+  },
+  {
+    slug: "mf-6028",
+    name: "Massey Ferguson MF 6028",
+    fullTitle: "Brand new Massey Ferguson MF 6028",
+    category: "Tractors | Attachments",
+    image: "/products/mf-6028.jpg",
+    shortDesc: "Compact 28 HP tractor with excellent manoeuvrability — perfect for small farms, orchards, and light-duty work.",
+    idealFor: "Small farms, orchards, light-duty work",
+    specifications: {
+      "Engine Power": "28 HP",
+      "Drive": "2WD",
+      "Transmission": "Sliding mesh",
+    },
+  },
+  {
+    slug: "kubota-mu4501-mu5502",
+    name: "Kubota MU4501 / MU5502",
+    fullTitle: "Brand new Kubota MU4501 | MU5502",
+    category: "Tractors | Attachments",
+    image: "/products/kubota-mu4501-mu5502.jpg",
+    shortDesc: "45–55 HP range of versatile Kubota tractors — known for low vibration, reliability, and fuel efficiency.",
+    subModels: [
+      {
+        name: "Kubota MU4501 (~45 HP)",
+        specifications: {
+          "Engine Power": "~45 HP",
+          "Drive": "2WD / 4WD",
+          "Operation": "Smooth — low vibration & noise",
+        },
+        idealFor: "Versatile agricultural applications",
+      },
+      {
+        name: "Kubota MU5502 (~50–55 HP)",
+        specifications: {
+          "Engine Power": "~50–55 HP",
+          "Drive": "2WD / 4WD",
+          "Transmission": "Synchromesh",
+          "Known For": "Exceptional reliability & fuel efficiency",
+        },
+        idealFor: "Precision farming, long working hours",
+      },
     ],
+  },
+  {
+    slug: "nh-workmaster-105",
+    name: "New Holland WORKMASTER 105",
+    fullTitle: "Brand New New Holland WORKMASTER™ 105 / 105 (AC Cabin)",
+    category: "Tractors | Attachments",
+    image: "/products/nh-workmaster-105.jpg",
+    shortDesc: "105 HP 4WD powerhouse with optional HVAC cabin and high-capacity hydraulics for large commercial farms.",
+    idealFor: "Large farms, commercial & export markets",
+    specifications: {
+      "Engine Power": "~105 HP",
+      "Drive": "4WD",
+      "Transmission": "Synchro / Power Shuttle (options)",
+      "Cabin": "Optional HVAC Air-Conditioned Cabin",
+      "Hydraulics": "High-capacity for heavy implements",
+    },
+  },
+
+  // ─── Skid Steer ─────────────────────────────────────────────────────────────
+  {
+    slug: "bobcat-s450",
+    name: "Bobcat S450",
+    fullTitle: "Brand new Bobcat S450",
+    model: "Bobcat S450 Skid Steer Loader",
+    category: "Skid Steer",
+    image: "/products/bobcat-s450.jpg",
+    shortDesc: "Compact 49 HP skid steer ideal for material handling and multi-attachment work with Bob-Tach quick attach.",
+    description: "Compact, powerful machine ideal for material handling and multi-attachment work.",
     features: [
-      "Compact design",
-      "Japanese reliability",
-      "Smooth hydraulics",
-      "Low noise operation",
+      "Bob-Tach quick attach",
+      "Joystick controls",
+      "2-speed option",
+      "BICS safety system",
     ],
+    specifications: {
+      "Engine": "~49 HP diesel, liquid-cooled",
+      "Operating Capacity": "~608 kg",
+      "Tipping Load": "~1,215 kg",
+      "Hydraulic Flow": "~63 L/min",
+      "Travel Speed": "~12–15 km/h (2-speed optional)",
+      "Operating Weight": "~2,365 kg",
+    },
   },
   {
-    slug: "maschio-gaspardo-rotavator",
-    name: "Maschio Gaspardo Rotavator",
-    category: "Rotavators",
-    brand: "Maschio Gaspardo",
-    shortDesc: "Heavy-duty Italian rotavator for fast and uniform seed bed preparation.",
-    description:
-      "Maschio Gaspardo rotavators are engineered in Italy for professional farmers. They deliver superior soil pulverization, durability, and a perfect seed bed in a single pass.",
-    image: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=800&q=80",
-    gallery: ["https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1000&q=80"],
-    specs: [
-      { label: "Working Width", value: "1.8 – 3.0 m" },
-      { label: "Power Required", value: "45 – 90 HP" },
-      { label: "Blades", value: "C-type, hardened steel" },
-      { label: "Gearbox", value: "Heavy-duty cast iron" },
-    ],
-    features: ["Italian build quality", "Long blade life", "Multiple working widths", "PTO driven"],
+    slug: "bobcat-s130",
+    name: "Bobcat S130",
+    fullTitle: "Brand new Bobcat S130",
+    model: "Bobcat S130 Skid Steer Loader",
+    category: "Skid Steer",
+    image: "/products/bobcat-s130.jpg",
+    shortDesc: "Nimble compact skid steer loader designed for tight-space material handling and site work.",
   },
+
+  // ─── Generators / Engine ────────────────────────────────────────────────────
   {
-    slug: "maschio-gaspardo-power-harrow",
-    name: "Maschio Gaspardo Power Harrow",
-    category: "Rotavators",
-    brand: "Maschio Gaspardo",
-    shortDesc: "Precision power harrow for perfect seed bed in one pass.",
-    description:
-      "The Maschio Gaspardo Power Harrow delivers uniform soil preparation across all conditions, with a robust gearbox and replaceable tines for long service life.",
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80",
-    gallery: ["https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1000&q=80"],
-    specs: [
-      { label: "Working Width", value: "2.5 – 4.0 m" },
-      { label: "Power Required", value: "60 – 120 HP" },
-      { label: "Tines", value: "Quick-change system" },
-    ],
-    features: ["Even soil mixing", "Reduced fuel consumption", "Quick-change tines"],
-  },
-  {
-    slug: "heavy-disc-plough",
-    name: "Heavy Disc Plough",
-    category: "Ploughs",
-    brand: "AgroTech",
-    shortDesc: "Mounted disc plough for tough, dry and root-infested soils.",
-    description:
-      "Built for heavy-duty primary tillage. Concave hardened steel discs cut through residue and turn the soil cleanly for the next crop cycle.",
-    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80",
-    gallery: ["https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1000&q=80"],
-    specs: [
-      { label: "Discs", value: "3 / 4 disc options" },
-      { label: "Disc Diameter", value: "660 mm" },
-      { label: "Power Required", value: "50 – 75 HP" },
-    ],
-    features: ["Hardened steel discs", "Adjustable disc angle", "Mounted 3-point linkage"],
-  },
-  {
-    slug: "reversible-mb-plough",
-    name: "Reversible MB Plough",
-    category: "Ploughs",
-    brand: "AgroTech",
-    shortDesc: "Hydraulic reversible mouldboard plough for clean inversion.",
-    description:
-      "The reversible mouldboard plough offers fast headland turning and uniform field finish, ideal for export markets where soil quality is paramount.",
-    image: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=800&q=80",
-    gallery: ["https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1000&q=80"],
-    specs: [
-      { label: "Furrows", value: "2 / 3" },
-      { label: "Power Required", value: "55 – 90 HP" },
-      { label: "Reversing", value: "Hydraulic" },
-    ],
-    features: ["Hydraulic turnover", "Adjustable furrow width", "Heat-treated shares"],
-  },
-  {
-    slug: "tractor-trailer-6-ton",
-    name: "Tractor Trailer 6 Ton",
-    category: "Trailers",
-    brand: "AgroTech",
-    shortDesc: "Heavy-duty 6-ton hydraulic tipping trailer.",
-    description:
-      "Tandem-axle hydraulic tipping trailer with reinforced steel body and high ground clearance, built for heavy farm and construction haulage.",
-    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800&q=80",
-    gallery: ["https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1000&q=80"],
-    specs: [
-      { label: "Capacity", value: "6 Ton" },
-      { label: "Axle", value: "Tandem" },
-      { label: "Tipping", value: "Hydraulic 3-way" },
-    ],
-    features: ["Reinforced body", "Hydraulic tipping", "Heavy-duty leaf spring suspension"],
-  },
-  {
-    slug: "round-baler",
-    name: "Round Baler",
-    category: "Harvesters",
-    brand: "Maschio Gaspardo",
-    shortDesc: "Compact round baler for hay, straw and silage.",
-    description:
-      "High-throughput round baler with reliable pickup and consistent bale density. Ideal for medium-sized livestock and forage operations.",
-    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80",
-    gallery: ["https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=1000&q=80"],
-    specs: [
-      { label: "Bale Diameter", value: "1.2 m" },
-      { label: "Power Required", value: "50+ HP" },
-    ],
-    features: ["Wide pickup", "Consistent bale density", "Low maintenance"],
-  },
-  {
-    slug: "cultivator-9-tyne",
-    name: "Cultivator 9-Tyne",
-    category: "Implements",
-    brand: "AgroTech",
-    shortDesc: "Rigid 9-tyne cultivator for secondary tillage.",
-    description:
-      "Strong rigid cultivator with 9 spring-loaded tynes for fast secondary tillage and weed control across all field conditions.",
-    image: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=800&q=80",
-    gallery: ["https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1000&q=80"],
-    specs: [
-      { label: "Tynes", value: "9" },
-      { label: "Working Width", value: "2.0 m" },
-      { label: "Power Required", value: "35 – 55 HP" },
-    ],
-    features: ["Spring-loaded tynes", "Strong frame", "Reversible shovels"],
-  },
-  {
-    slug: "seed-drill-11-row",
-    name: "Seed Drill 11-Row",
-    category: "Implements",
-    brand: "AgroTech",
-    shortDesc: "11-row seed-cum-fertilizer drill for precise sowing.",
-    description:
-      "Precision seed drill with adjustable row spacing and fluted feed rollers — perfect for wheat, barley, soybean and other cereal crops.",
-    image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80",
-    gallery: ["https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1000&q=80"],
-    specs: [
-      { label: "Rows", value: "11" },
-      { label: "Row Spacing", value: "Adjustable" },
-      { label: "Power Required", value: "35 – 50 HP" },
-    ],
-    features: ["Fluted feed rollers", "Adjustable depth", "Seed + fertilizer placement"],
+    slug: "cat-3512b-generator",
+    name: "Caterpillar 3512B Generator",
+    fullTitle: "Caterpillar 3512B engine coupled with LS CAT alternator",
+    model: "Caterpillar 3512B 1500 kVA Containerised DG Set",
+    category: "Generators / Engine",
+    image: "/products/cat-3512b-generator.jpg",
+    shortDesc: "1500 kVA containerised diesel generator set with STD panel and fuel tank — brand new with 1.5 years warranty.",
+    specifications: {
+      "Rating": "1500 kVA",
+      "Engine Serial Number": "K7E00361",
+      "Condition": "Brand new with 1.5 years warranty",
+      "Hours": "28",
+      "Delivery": "Immediate",
+      "Configuration": "Containerised DG set with inbuilt STD panel and fuel tank",
+    },
   },
 ];
 
-// Sort with Tractors first, then keep declaration order within group
+// Tractors first, then declaration order within groups
 export const sortedProducts = [...products].sort((a, b) => {
-  if (a.category === "Tractors" && b.category !== "Tractors") return -1;
-  if (a.category !== "Tractors" && b.category === "Tractors") return 1;
-  return 0;
+  const order: Category[] = [
+    "Tractors | Attachments",
+    "Excavators",
+    "Backhoe / Wheel Loader",
+    "Skid Steer",
+    "Generators / Engine",
+  ];
+  return order.indexOf(a.category) - order.indexOf(b.category);
 });
 
-export function getProduct(slug: string) {
+export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
