@@ -1,8 +1,8 @@
 const stats = [
-  { value: "500+", label: "Agriculture Products" },
-  { value: "200+", label: "Projects Completed" },
-  { value: "1000+", label: "Satisfied Clients" },
-  { value: "50+", label: "Expert Partners" },
+  { value: "100+", label: "Agriculture Products" },
+  { value: "50+", label: "Projects Completed" },
+  { value: "100+", label: "Satisfied Clients" },
+  { value: "10+", label: "Expert Partners" },
 ];
 
 export function StatsTicker() {

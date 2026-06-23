@@ -1,6 +1,6 @@
-import { Twitter, Facebook, Instagram, Phone, Mail, MapPin, Send } from "lucide-react";
+import { Phone, Mail, MapPin, Send } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import logo from "../assets/gw-logo.asset.json";
+import logoSrc from "../assets/gw-logo.jpeg";
 
 export function Footer() {
   return (
@@ -8,7 +8,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <img src={logo.url} alt="G&W Agro Impex" className="h-12 w-auto bg-white rounded p-1" />
+            <img src={logoSrc} alt="G&W Agro Impex" className="h-12 w-auto bg-white rounded p-1" />
             <span className="font-heading font-bold text-lg text-white">G&amp;W Agro Impex</span>
           </div>
           <p className="text-sm leading-relaxed mb-4">
@@ -47,31 +47,17 @@ export function Footer() {
         <div>
           <h4 className="text-white font-heading text-lg mb-5">Categories</h4>
           <ul className="space-y-2 text-sm">
-            <li>
-              <Link to="/products" className="hover:text-accent">
-                Tractors
-              </Link>
-            </li>
-            <li>
-              <Link to="/products" className="hover:text-accent">
-                Rotavators
-              </Link>
-            </li>
-            <li>
-              <Link to="/products" className="hover:text-accent">
-                Ploughs
-              </Link>
-            </li>
-            <li>
-              <Link to="/products" className="hover:text-accent">
-                Trailers
-              </Link>
-            </li>
-            <li>
-              <Link to="/products" className="hover:text-accent">
-                Implements
-              </Link>
-            </li>
+            {[
+              "Tractors | Attachments",
+              "Excavators",
+              "Backhoe / Wheel Loader",
+              "Skid Steer",
+              "Generators / Engine",
+            ].map((cat) => (
+              <li key={cat}>
+                <Link to="/products" className="hover:text-accent">{cat}</Link>
+              </li>
+            ))}
           </ul>
         </div>
         <div>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import logo from "../assets/gw-logo.asset.json";
+import logoSrc from "../assets/gw-logo.jpeg";
 
 const links = [
   { to: "/", label: "Home" },
@@ -16,7 +16,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b border-border">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logo.url} alt="G&W Agro Impex" className="h-12 w-auto" />
+          <img src={logoSrc} alt="G&W Agro Impex" className="h-12 w-auto" />
           <div className="hidden sm:block leading-tight">
             <span className="block font-heading font-bold text-lg text-primary">
               G&amp;W Agro Impex

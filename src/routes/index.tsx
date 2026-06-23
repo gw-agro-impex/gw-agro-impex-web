@@ -24,21 +24,21 @@ const HERO_VIDEO = "https://videos.pexels.com/video-files/5151140/5151140-uhd_25
 // TODO: Replace with actual hero poster image
 const HERO_POSTER = "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&q=80";
 
-// TODO: Replace with actual product-category images
 const productCategories = [
   {
-    name: "Tractors",
-    image: "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=700&q=80",
+    name: "Tractors & Attachments",
+    image: "/products/category-tractors.jpg",
+    cat: "Tractors | Attachments",
   },
   {
-    name: "Maschio Gaspardo Rotavators",
-    image: "https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=700&q=80",
-    cat: "Rotavators",
+    name: "Excavators",
+    image: "/products/category-excavators.jpg",
+    cat: "Excavators",
   },
   {
-    name: "Agriculture Machinery",
-    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=700&q=80",
-    cat: "Implements",
+    name: "Backhoe & Wheel Loaders",
+    image: "/products/category-backhoe.jpg",
+    cat: "Backhoe / Wheel Loader",
   },
 ];
 
@@ -49,21 +49,21 @@ const featured = sortedProducts.slice(0, 4);
 
 const testimonials = [
   {
-    name: "Ahmed Yusuf",
-    role: "Farm Owner, Kenya",
+    name: "Pratik Jagdale",
+    role: "Farm Owner, India",
     quote:
       "G&W Agro Impex delivered our tractors on time, with full customs support. Outstanding service.",
     image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=500&q=80",
   },
   {
-    name: "Maria Lopez",
-    role: "Importer, Mexico",
+    name: "Navnath Thorath",
+    role: "Importer, India",
     quote: "Reliable partner with consistent quality and great communication throughout.",
     image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=80",
   },
   {
-    name: "John Patel",
-    role: "Dealer, UK",
+    name: "D Shendkar",
+    role: "Dealer, India",
     quote: "Best pricing and a true global network. We expanded our business thanks to them.",
     image: "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=500&q=80",
   },
@@ -216,6 +216,9 @@ function Home() {
                     src={c.image}
                     alt={c.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = "/products/placeholder.svg";
+                    }}
                   />
                 </div>
                 <h3 className="font-heading text-xl font-semibold group-hover:text-primary transition-colors">
