@@ -6,7 +6,7 @@ Project context for Claude Code. Read this before making any changes.
 
 ## Project Overview
 
-Production website for **G&W Agro Impex Pvt. Ltd.**, an agriculture machinery export company based in Amdabad (Shirur), Maharashtra, India. The site showcases products (tractors, rotavators, implements, etc.), services, and a contact form for export inquiries.
+Production website for **G&W Agro Impex Pvt. Ltd.**, an agriculture machinery export company based in Amdabad (Shirur), Maharashtra, India. The site showcases products (tractors, excavators, backhoes, skid steers, generators, etc.) and lets buyers send inquiries via a two-step modal or the contact form — both email `exports@gwagroimpex.com` via Resend.
 
 Built on the **Lovable** platform (AI-assisted frontend builder). The repo is deployed and served through Lovable's infrastructure.
 
@@ -14,24 +14,26 @@ Built on the **Lovable** platform (AI-assisted frontend builder). The repo is de
 
 ## Tech Stack (exact versions)
 
-| Package              | Version                    |
-| -------------------- | -------------------------- |
-| React                | 19.2.0                     |
-| react-dom            | 19.2.0                     |
-| TanStack Router      | 1.168.25                   |
-| TanStack Start (SSR) | 1.167.50                   |
-| TanStack Query       | 5.83.0                     |
-| Vite                 | 8.0.16                     |
-| Tailwind CSS         | 4.2.1                      |
-| @tailwindcss/vite    | 4.2.1                      |
-| lucide-react         | 0.575.0                    |
-| TypeScript           | 5.8.3                      |
-| clsx                 | 2.1.1                      |
-| tailwind-merge       | 3.5.0                      |
-| shadcn/ui (Radix)    | various (see package.json) |
-| react-hook-form      | 7.71.2                     |
-| zod                  | 3.24.2                     |
-| Nitro (server)       | 3.0.260603-beta            |
+| Package              | Version         |
+| -------------------- | --------------- |
+| React                | 19.2.0          |
+| react-dom            | 19.2.0          |
+| TanStack Router      | 1.168.25        |
+| TanStack Start (SSR) | 1.167.50        |
+| TanStack Query       | 5.83.0          |
+| Vite                 | 8.0.16          |
+| Tailwind CSS         | 4.2.1           |
+| @tailwindcss/vite    | 4.2.1           |
+| lucide-react         | 0.575.0         |
+| react-icons          | (FaWhatsapp)    |
+| TypeScript           | 5.8.3           |
+| clsx                 | 2.1.1           |
+| tailwind-merge       | 3.5.0           |
+| resend               | 6.x             |
+| zod                  | 3.24.2          |
+| Nitro (server)       | 3.0.260603-beta |
+
+> shadcn/ui (Radix) and react-hook-form have been fully removed. All forms use controlled `useState`.
 
 ---
 
@@ -42,8 +44,17 @@ Built on the **Lovable** platform (AI-assisted frontend builder). The repo is de
 - **TanStack Router v1** with **file-based routing** — routes are in `src/routes/`
 - `__root.tsx` is the root layout (Navbar + Footer + WhatsApp button wrapped around all pages)
 - `routeTree.gen.ts` is **auto-generated** by `@tanstack/router-plugin` — never edit it manually
-- `router.tsx` bootstraps the router instance
 - `start.ts` / `server.ts` are TanStack Start SSR entry points
+
+### Child Route Pattern
+
+`products.$slug.tsx` is a child of `products.tsx`. TanStack Router renders the parent first, so `products.tsx` checks the pathname and delegates to `<Outlet />` for detail pages. All hooks must be called before the early return:
+
+```tsx
+const pathname = useRouterState({ select: (s) => s.location.pathname })
+// ... all useState/useMemo calls first ...
+if (pathname.startsWith("/products/")) return <Outlet />
+```
 
 ### Tailwind CSS v4
 
@@ -60,14 +71,13 @@ Built on the **Lovable** platform (AI-assisted frontend builder). The repo is de
 - **Space Grotesk** — headings (`font-heading`), loaded via Google Fonts `<link>` in `__root.tsx`
 - **DM Sans** — body/UI (`font-body`, `font-sans`), same `<link>`
 - Fonts are loaded in `__root.tsx` head (not `@import` in CSS — correct for SSR)
-- `button`, `input`, `textarea`, `select` have explicit `font-family: var(--font-body)` in `@layer base` to override browser defaults
 
 ### Design Tokens (src/styles.css)
 
 ```
 --color-primary:    #2E7D32  (dark green — CTAs, active states)
 --color-accent:     #F9A825  (amber — labels, highlights)
---color-dark:       #1C1C1C  (near-black — hero overlays)
+--color-dark:       #1C1C1C  (near-black — hero overlays, dark buttons)
 --color-olive:      #558B2F  (medium green — contact card)
 --color-muted:      #F9F9F9  (off-white backgrounds)
 --color-border:     #e5e5e5
@@ -85,43 +95,53 @@ Built on the **Lovable** platform (AI-assisted frontend builder). The repo is de
 ```
 src/
   routes/
-    __root.tsx          Root layout — Navbar, Footer, WhatsApp button, error boundary
+    __root.tsx          Root layout — Navbar, Footer, WhatsApp button, head tags, error boundary
     index.tsx           Home page (hero video, about, categories, featured products, testimonials)
-    services.tsx        Services page (service cards, tabbed gallery, feature section)
-    products.tsx        Products listing with sidebar filter + mobile drawer
-    products.$slug.tsx  Product detail page (dynamic route)
-    contact.tsx         Contact page (info cards, location placeholder, contact form)
+    products.tsx        Products listing with sidebar filter + parent for child route
+    products.$slug.tsx  Product detail page (dynamic route, child of products.tsx)
+    contact.tsx         Contact page (info cards, Google Maps embed, contact form)
   components/
-    Navbar.tsx          Sticky header — desktop nav + hamburger mobile menu with Get a Quote CTA
-    Footer.tsx          4-column grid footer, stacks on mobile
-    CTABanner.tsx       Full-width CTA strip used on Services page
+    Navbar.tsx          Sticky header — desktop nav + hamburger mobile menu
+    Footer.tsx          4-column grid footer — categories pulled from products.ts
+    InquiryModal.tsx    Two-step inquiry modal (order details → contact info → success)
+    ProductCard.tsx     Reusable product card — opens InquiryModal on "Send Inquiry"
     PartnerMarquee.tsx  Auto-scrolling brand strip (CSS animation, not JS)
-    ProductCard.tsx     Reusable product card with image, category, inquiry link
-    ServiceCard.tsx     Service card with image + icon badge
     StatsTicker.tsx     4-stat dark section (500+ products, 1000+ clients, etc.)
-    WhatsAppButton.tsx  Floating WhatsApp CTA (bottom-right, label hidden on mobile)
+    WhatsAppButton.tsx  Fixed bottom-right circle, tooltip on hover
     UtilityBar.tsx      (reserved — not yet used on pages)
-    ui/                 Full shadcn/ui component library (not yet wired into pages)
   lib/
-    products.ts         Product catalog — 12 products, 6 categories, getProduct(slug)
+    products.ts         Product catalog — 30+ products, 9 categories, getProduct(slug)
+    email.ts            Server functions: sendProductInquiry, sendContactInquiry + HTML templates
     utils.ts            cn() helper
-    error-capture.ts    Lovable platform error capture
-    error-page.ts       Lovable platform error page helper
-    lovable-error-reporting.ts  Lovable telemetry
+    error-capture.ts    Lovable platform error capture — do not modify
+    error-page.ts       Lovable platform error page helper — do not modify
+    lovable-error-reporting.ts  Lovable telemetry — do not modify
   assets/
-    gw-logo.asset.json  Logo asset — contains Lovable CDN URL (/__l5e/assets-v1/...)
-    gw-logo.jpeg        Local logo file (use this in production outside Lovable)
+    gw-logo.jpeg        Logo — imported directly (Vite fingerprints it)
   styles.css            Tailwind v4 config + global base styles + marquee keyframe
   routeTree.gen.ts      Auto-generated — DO NOT EDIT
+
+public/
+  products/             Product images: {slug}.jpg, category-*.jpg, placeholder.svg
+  favicon.svg           SVG favicon
+  hero-video.mp4        Home hero background video
+  about-image-v2.png    About section image
+  products-hero.jpg     Products page hero
+  contact-us-bg.jpg     Contact page hero
+  get-in-touch.jpg      CTA banner background
+  review-1/2/3.jpg      Testimonial backgrounds
+
+.claude/
+  agents/
+    design-guardian.md  Proactive agent — reviews UI changes for design consistency
+    engineering.md      Agent — reviews routing, server functions, hydration, TypeScript
+  commands/
+    project-overview.md /project-overview skill — full project onboarding for new developers
 ```
 
 ---
 
 ## Key Decisions & Constraints
-
-### Logo 404 outside Lovable
-
-`gw-logo.asset.json` contains a `/__l5e/assets-v1/...` CDN path that only resolves inside Lovable's server environment. Outside it, the logo 404s. Fix: replace `logo.url` with a direct import of `gw-logo.jpeg` when deploying outside Lovable.
 
 ### Dynamic Tailwind classes are forbidden
 
@@ -141,7 +161,20 @@ The Home hero section intentionally has NO `overflow-hidden`. The floating info 
 
 ### border-input is undefined
 
-`--color-input` is never defined in styles.css. Use `border-border` instead. The error boundary button was fixed from `border-input` → `border-border`.
+`--color-input` is never defined in styles.css. Use `border-border` instead.
+
+### SSR hydration — invalid HTML breaks event handlers
+
+This app uses server-side rendering. Invalid HTML causes the browser to restructure the DOM before React hydrates it — resulting in a mismatch where all `onClick` handlers silently fail to attach.
+
+Common traps:
+- `<dt>`/`<dd>` outside a `<dl>` — use `<span>` instead
+- `<p>` wrapping block elements — invalid, browser restructures
+- `<head suppressHydrationWarning>` in `__root.tsx` handles browser extension attribute injection — do not remove it
+
+### Logo import
+
+The logo is imported directly as `gw-logo.jpeg` (Vite fingerprints it). The old `gw-logo.asset.json` approach used a Lovable CDN path that only resolved on Lovable's servers — it has been removed.
 
 ### Responsive breakpoint pattern used throughout
 
@@ -154,30 +187,38 @@ grid-cols-1 sm:grid-cols-2 lg:grid-cols-4   (4-column grids)
 
 ---
 
-## What Can Be Improved
+## Email Service
 
-### High Priority
+Two inquiry flows both send to `exports@gwagroimpex.com` via Resend:
 
-1. **Real contact form backend** — Currently `onSubmit` just sets `submitted: true` with no email/API call. Wire up a serverless function (Resend, EmailJS, or Formspree) to actually send inquiries.
-2. **Real logo URL** — Replace `gw-logo.asset.json` CDN reference with a direct bundled asset import so logo works everywhere, not just on Lovable.
-3. **Replace placeholder images** — All `unsplash.com` images are placeholders. Replace with actual product photos, team photos, and location images.
-4. **Replace placeholder data** — `src/lib/products.ts` has 12 placeholder products with unsplash images. Needs real product catalog with real specs and photos.
+- **Product inquiry** — `InquiryModal.tsx` → `sendProductInquiry` server function
+- **Contact form** — `contact.tsx` → `sendContactInquiry` server function
+
+Server functions use `createServerFn` from `@tanstack/react-start`. The correct method is `.inputValidator()` (not `.validator()`). Inputs are validated with Zod schemas.
+
+**Required environment variable:**
+```
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx
+```
+- Local: add to `.env` (gitignored)
+- Production: add in Lovable platform environment settings
+- Domain `gwagroimpex.com` must be verified in Resend dashboard for `noreply@gwagroimpex.com` to send
+
+---
+
+## What Still Needs Work
 
 ### Medium Priority
 
-5. **SEO — Open Graph tags** — `__root.tsx` head only has basic `<meta charset>` and fonts. Add `og:title`, `og:description`, `og:image` per page.
-6. **Google Maps embed** — The Location section in contact.tsx shows a static icon placeholder. Replace with an actual Google Maps iframe or @react-google-maps/api embed.
-7. **WhatsApp number** — `WhatsAppButton.tsx` likely has a placeholder number. Update to the real business WhatsApp.
-8. **Product slug pages** — `products.$slug.tsx` exists but product data is placeholder. Ensure all 12 slugs in `products.ts` resolve correctly and content is real.
-9. **Inquiry form on product detail** — Product detail page has a "Send Inquiry" button linking to `/contact`. A better UX would be an inline inquiry form pre-filled with the product name.
+1. **WhatsApp number** — Confirm the number in `WhatsAppButton.tsx` and `products.$slug.tsx` is the real business WhatsApp.
+2. **Product images** — Some products may still use placeholder images. Replace with real photos in `public/products/`.
+3. **Partner logos** — `PartnerMarquee` shows text brand names. Replace with actual brand logo images.
+4. **Inquiry file attachment** — `InquiryModal` has a file upload field (UI only). Wire it up to actually attach the file to the Resend email.
 
 ### Low Priority / Nice to Have
 
-10. **shadcn/ui components** — The full shadcn library (`src/components/ui/`) is installed but unused on actual pages. Can replace the hand-rolled contact form inputs with `<Input>`, `<Textarea>`, `<Button>` from shadcn for consistency.
-11. **Partner logos** — `PartnerMarquee` shows text brand names. Replace with actual brand logo images for a more professional look.
-12. **Animation on scroll** — Consider adding Intersection Observer-based fade-in for section entries (or use a library like `motion`).
-13. **404 page** — No custom 404 route. Add `src/routes/$.tsx` with a branded not-found page.
-14. **Product category images** — `productCategories` in `index.tsx` are hardcoded with unsplash URLs. Should derive from `src/lib/products.ts` and use real category images.
+5. **Animation on scroll** — Consider Intersection Observer-based fade-in for sections (or `motion` library).
+6. **SEO per-page meta** — `__root.tsx` has global OG tags. Add page-specific `og:title` / `og:description` in each route's `head()`.
 
 ---
 
@@ -187,7 +228,7 @@ grid-cols-1 sm:grid-cols-2 lg:grid-cols-4   (4-column grids)
 # Install dependencies
 npm install
 
-# Start dev server
+# Start dev server (http://localhost:3000)
 npm run dev
 
 # Production build
@@ -198,12 +239,7 @@ npm run preview
 
 # Lint
 npm run lint
-
-# Format
-npm run format
 ```
-
-Dev server runs at `http://localhost:3000` (TanStack Start default).
 
 ---
 
