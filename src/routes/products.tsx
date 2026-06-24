@@ -74,7 +74,7 @@ function ProductsPage() {
       {/* Hero */}
       <section className="relative h-[34vh] min-h-[240px] flex items-center justify-center text-white text-center">
         <img
-          src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&q=80"
+          src="/products-hero.jpg"
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />

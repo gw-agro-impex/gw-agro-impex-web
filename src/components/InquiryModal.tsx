@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
-import { X, ArrowLeft, Upload, ChevronDown, Check } from "lucide-react";
+import { X, ArrowLeft, Upload, ChevronDown, Check, Loader2 } from "lucide-react";
 import { cn } from "../lib/utils";
+import { sendProductInquiry } from "../lib/email";
 
 export type InquiryProduct = {
   name: string;
@@ -55,6 +56,8 @@ const label = "block text-sm font-semibold text-foreground mb-1.5";
 export function InquiryModal({ isOpen, onClose, product }: Props) {
   const [step, setStep] = useState<1 | 2>(1);
   const [done, setDone] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
   // Step 1
@@ -264,9 +267,37 @@ export function InquiryModal({ isOpen, onClose, product }: Props) {
     );
   }
 
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSending(true);
+    setError("");
+    try {
+      await sendProductInquiry({
+        data: {
+          productName: product.name,
+          productImage: product.image,
+          quantity: qty,
+          unit: unit || "Units",
+          deliveryCountry: country,
+          remarks,
+          name,
+          company,
+          email,
+          phonePrefix: prefix,
+          phone,
+        },
+      });
+      setDone(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to send. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  }
+
   return (
     <Overlay onClose={handleClose}>
-      <form onSubmit={(e) => { e.preventDefault(); setDone(true); }}>
+      <form onSubmit={handleSubmit}>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-border">
           <button
@@ -367,12 +398,20 @@ export function InquiryModal({ isOpen, onClose, product }: Props) {
             </div>
           </div>
 
+          {/* Error */}
+          {error && (
+            <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+              {error}
+            </p>
+          )}
+
           {/* CTA */}
           <button
             type="submit"
-            className="w-full bg-dark text-white font-semibold py-4 rounded-xl hover:bg-dark/85 transition-all text-sm mt-2"
+            disabled={sending}
+            className="w-full bg-dark text-white font-semibold py-4 rounded-xl hover:bg-dark/85 transition-all text-sm mt-2 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            Submit Inquiry
+            {sending ? <><Loader2 size={16} className="animate-spin" /> Sending…</> : "Submit Inquiry"}
           </button>
         </div>
       </form>

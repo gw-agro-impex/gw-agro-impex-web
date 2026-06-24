@@ -20,7 +20,7 @@ export const Route = createFileRoute("/")({
 });
 
 // TODO: Replace with actual shipment / worldwide tractor video
-const HERO_VIDEO = "https://videos.pexels.com/video-files/5151140/5151140-uhd_2560_1440_25fps.mp4";
+const HERO_VIDEO = "/hero-video.mp4";
 // TODO: Replace with actual hero poster image
 const HERO_POSTER = "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&q=80";
 
@@ -43,7 +43,7 @@ const productCategories = [
 ];
 
 // TODO: Replace with actual About-section image
-const ABOUT_IMAGE = "https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=900&q=80";
+const ABOUT_IMAGE = "/about-image-v2.png";
 
 const featured = sortedProducts.slice(0, 4);
 
@@ -53,19 +53,19 @@ const testimonials = [
     role: "Farm Owner, India",
     quote:
       "G&W Agro Impex delivered our tractors on time, with full customs support. Outstanding service.",
-    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=500&q=80",
+    image: "/review-1.jpg",
   },
   {
     name: "Navnath Thorath",
     role: "Importer, India",
     quote: "Reliable partner with consistent quality and great communication throughout.",
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=80",
+    image: "/review-2.jpg",
   },
   {
     name: "D Shendkar",
     role: "Dealer, India",
     quote: "Best pricing and a true global network. We expanded our business thanks to them.",
-    image: "https://images.unsplash.com/photo-1560493676-04071c5f467b?w=500&q=80",
+    image: "/review-3.jpg",
   },
 ];
 
@@ -268,7 +268,7 @@ function Home() {
       {/* 5. Full-width CTA */}
       <section className="relative py-24 text-white text-center">
         <img
-          src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600&q=80"
+          src="/get-in-touch.jpg"
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />

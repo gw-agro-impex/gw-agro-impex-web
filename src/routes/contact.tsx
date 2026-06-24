@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ChevronDown, Check } from "lucide-react";
+import { ChevronDown, Check, Loader2 } from "lucide-react";
 import { cn } from "../lib/utils";
+import { sendContactInquiry } from "../lib/email";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -48,6 +49,8 @@ const lbl = "block text-sm font-semibold text-foreground mb-1.5";
 
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending]     = useState(false);
+  const [sendError, setSendError] = useState("");
   const [name, setName]           = useState("");
   const [company, setCompany]     = useState("");
   const [email, setEmail]         = useState("");
@@ -62,7 +65,7 @@ function ContactPage() {
       {/* Hero */}
       <section className="relative h-[40vh] min-h-[280px] flex items-center justify-center text-white text-center">
         <img
-          src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=1600&q=80"
+          src="/contact-us-bg.jpg"
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -135,10 +138,21 @@ function ContactPage() {
             ) : (
               <form
                 className="space-y-5"
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
                   if (!human) return;
-                  setSubmitted(true);
+                  setSending(true);
+                  setSendError("");
+                  try {
+                    await sendContactInquiry({
+                      data: { name, company, email, phonePrefix: prefix, phone, reason, message },
+                    });
+                    setSubmitted(true);
+                  } catch (err) {
+                    setSendError(err instanceof Error ? err.message : "Failed to send. Please try again.");
+                  } finally {
+                    setSending(false);
+                  }
                 }}
               >
                 {/* Name */}
@@ -288,19 +302,28 @@ function ContactPage() {
                   </div>
                 </div>
 
+                {/* Error */}
+                {sendError && (
+                  <p className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+                    {sendError}
+                  </p>
+                )}
+
                 {/* Submit */}
                 <div className="pt-1">
                   <button
                     type="submit"
-                    disabled={!human}
+                    disabled={!human || sending}
                     className={cn(
-                      "w-full font-semibold py-4 rounded-xl text-sm transition-all",
-                      human
+                      "w-full font-semibold py-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2",
+                      human && !sending
                         ? "bg-dark text-white hover:bg-dark/85"
                         : "bg-dark/40 text-white/60 cursor-not-allowed"
                     )}
                   >
-                    Send Message
+                    {sending
+                      ? <><Loader2 size={16} className="animate-spin" /> Sending…</>
+                      : "Send Message"}
                   </button>
                   <p className="text-center text-xs text-muted-foreground mt-3">
                     Average response time: 24–48 hours
