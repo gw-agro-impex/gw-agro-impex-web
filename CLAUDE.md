@@ -245,7 +245,12 @@ npm run lint
 
 ## Lovable Platform Notes
 
-- The project was scaffolded on [Lovable](https://lovable.dev) — an AI frontend builder
-- `@lovable.dev/vite-tanstack-config` handles Vite config (imported in `vite.config.ts`)
-- `src/lib/error-capture.ts`, `error-page.ts`, `lovable-error-reporting.ts` are Lovable platform internals — do not delete or modify them
-- Asset URLs like `/__l5e/assets-v1/...` only resolve on Lovable's CDN — not in local dev or external deploys
+The project was originally scaffolded on [Lovable](https://lovable.dev) but is now fully independent.
+
+**Removed:** `@lovable.dev/vite-tanstack-config` — replaced with a standard `vite.config.ts` using `@tanstack/react-start/plugin/vite`, `@vitejs/plugin-react`, `@tailwindcss/vite`, and `vite-tsconfig-paths`.
+
+**Remaining Lovable files (safe to leave):**
+- `src/lib/error-capture.ts`, `error-page.ts` — used by `src/server.ts` for SSR error handling; not Lovable-specific
+- `src/lib/lovable-error-reporting.ts` — calls `window.__lovableEvents?.captureException?.()` which is a no-op outside Lovable; used in `__root.tsx` error boundary
+
+These three files can be deleted in the future if you want a fully clean codebase, but you'd need to replace the error boundary and SSR error handler with your own implementation.
