@@ -4,17 +4,15 @@ Official website for **G&W Agro Impex Pvt. Ltd.**, an agriculture machinery expo
 
 The site showcases a product catalog (tractors, excavators, backhoes, skid steers, generators, and more) and lets buyers send export inquiries directly to the team.
 
-**Live:** Deployed on [Lovable](https://lovable.dev)
-
 ---
 
 ## Tech Stack
 
 - **React 19** + **TypeScript 5.8**
-- **TanStack Router v1** — file-based routing with SSR via TanStack Start + Nitro
+- **TanStack Router v1** — file-based routing with SSR via TanStack Start
 - **Tailwind CSS v4** — design tokens in `src/styles.css`, no `tailwind.config.ts`
 - **Resend** — transactional email for inquiry forms
-- **Vite 8** — build tooling via `@lovable.dev/vite-tanstack-config`
+- **Vite 8** — build tooling (fully independent, no Lovable dependency)
 
 ---
 
@@ -56,6 +54,10 @@ npm run build
 npm run preview
 ```
 
+Build output:
+- `dist/client/` — static assets (HTML, CSS, JS)
+- `dist/server/server.js` — SSR server entry
+
 ---
 
 ## Project Structure
@@ -95,6 +97,50 @@ The product detail page at `/products/{slug}` works automatically — no route f
 Both the product inquiry modal and the contact page form send emails to `exports@gwagroimpex.com` using Resend server functions defined in `src/lib/email.ts`.
 
 To change the destination email, update the `TO` constant at the top of `src/lib/email.ts`.
+
+---
+
+## Deployment
+
+This app uses SSR (server-side rendering) and server functions for email — it requires a Node.js runtime. Static hosts like GitHub Pages will not work.
+
+### Railway (recommended — free tier)
+
+Railway runs a real Node.js process, so SSR and email server functions work correctly.
+
+1. Connect your GitHub repo on [railway.app](https://railway.app)
+2. Set the following in Railway's service settings:
+   - **Build command:** `npm run build`
+   - **Start command:** `npx vite preview --host --port $PORT`
+3. Add environment variable: `RESEND_API_KEY=re_...`
+4. Railway provides a free `.railway.app` subdomain immediately
+5. Add your custom domain in Railway's settings once you have one
+
+**Cost:** $5 free credit/month — sufficient for a low-traffic business site.
+
+---
+
+### Vercel / Netlify (static only — email forms won't work)
+
+Vercel and Netlify can serve the app as a static SPA, but the inquiry and contact forms **will not send emails** because `createServerFn` (used for Resend) requires server-side execution. TanStack Start v1 does not yet have an official Vercel/Netlify SSR adapter.
+
+If you only need the static pages (no email), add a `vercel.json`:
+
+```json
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/client",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
+```
+
+Then add `RESEND_API_KEY` in the platform's environment variable settings.
+
+---
+
+### Custom Domain
+
+All three platforms (Railway, Vercel, Netlify) let you attach a custom domain for free once you have one. No code changes are needed — just a DNS record pointing to the host.
 
 ---
 
