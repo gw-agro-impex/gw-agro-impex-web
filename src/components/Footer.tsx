@@ -1,6 +1,7 @@
 import { Phone, Mail, MapPin, Send } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import logoSrc from "../assets/gw-logo.jpeg";
+import { categories } from "../lib/products";
 
 export function Footer() {
   return (
@@ -47,15 +48,11 @@ export function Footer() {
         <div>
           <h4 className="text-white font-heading text-lg mb-5">Categories</h4>
           <ul className="space-y-2 text-sm">
-            {[
-              "Tractors | Attachments",
-              "Excavators",
-              "Backhoe / Wheel Loader",
-              "Skid Steer",
-              "Generators / Engine",
-            ].map((cat) => (
+            {categories.map((cat) => (
               <li key={cat}>
-                <Link to="/products" className="hover:text-accent">{cat}</Link>
+                <Link to="/products" className="hover:text-accent transition-colors">
+                  {cat}
+                </Link>
               </li>
             ))}
           </ul>

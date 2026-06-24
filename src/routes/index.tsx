@@ -19,31 +19,33 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-// TODO: Replace with actual shipment / worldwide tractor video
 const HERO_VIDEO = "/hero-video.mp4";
-// TODO: Replace with actual hero poster image
 const HERO_POSTER = "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1600&q=80";
-
-const productCategories = [
-  {
-    name: "Tractors & Attachments",
-    image: "/products/category-tractors.jpg",
-    cat: "Tractors | Attachments",
-  },
-  {
-    name: "Excavators",
-    image: "/products/category-excavators.jpg",
-    cat: "Excavators",
-  },
-  {
-    name: "Backhoe & Wheel Loaders",
-    image: "/products/category-backhoe.jpg",
-    cat: "Backhoe / Wheel Loader",
-  },
-];
-
-// TODO: Replace with actual About-section image
 const ABOUT_IMAGE = "/about-image-v2.png";
+// const ABOUT_IMAGE = "/about-image.png";
+
+// Dedicated category hero images where available; fall back to first product image
+const CATEGORY_IMAGES: Partial<Record<string, string>> = {
+  "Tractors | Attachments": "/products/category-tractors.jpg",
+  "Excavators": "/products/category-excavators.jpg",
+  "Backhoe / Wheel Loader": "/products/category-backhoe.jpg",
+};
+
+// Display name overrides for long category names
+const CATEGORY_LABELS: Partial<Record<string, string>> = {
+  "Tractors | Attachments": "Tractors & Attachments",
+  "Backhoe / Wheel Loader": "Backhoe & Wheel Loaders",
+  "Generators / Engine": "Generators & Engines",
+};
+
+const productCategories = categories.map((cat) => ({
+  name: CATEGORY_LABELS[cat] ?? cat,
+  cat,
+  image:
+    CATEGORY_IMAGES[cat] ??
+    sortedProducts.find((p) => p.category === cat)?.image ??
+    "/products/placeholder.svg",
+}));
 
 const featured = sortedProducts.slice(0, 4);
 
@@ -151,7 +153,7 @@ function Home() {
               <img
                 src={ABOUT_IMAGE}
                 alt="G&W Agro Impex tractor"
-                className="relative rounded-2xl w-full h-[460px] object-cover shadow-xl"
+                className="relative rounded-2xl w-full max-h-[520px] object-contain shadow-xl"
               />
             </div>
             <div>
@@ -196,7 +198,7 @@ function Home() {
       </section>
 
       {/* 3. Product Categories */}
-      <section className="py-24 bg-muted">
+      <section className="py-24 bg-muted overflow-hidden">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-14">
             <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-3">
@@ -204,29 +206,36 @@ function Home() {
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-bold">Product Categories</h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        </div>
+
+        {/* Horizontal scroll — full bleed so cards peek at edges */}
+        <div className="px-4 md:px-8 lg:px-12">
+          <div className="flex gap-5 overflow-x-auto pb-3 snap-x snap-mandatory [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-border/40 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-primary/40">
             {productCategories.map((c) => (
               <Link
                 key={c.name}
                 to="/products"
-                className="group bg-background rounded-2xl p-6 border border-border hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 text-center"
+                className="group flex-none w-52 sm:w-60 bg-background rounded-2xl border border-border hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 overflow-hidden snap-start"
               >
-                <div className="aspect-square overflow-hidden rounded-xl bg-muted mb-5">
+                {/* Image — contain so full machine is always visible */}
+                <div className="aspect-[4/3] bg-muted/80 flex items-center justify-center overflow-hidden">
                   <img
                     src={c.image}
                     alt={c.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500 p-2"
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = "/products/placeholder.svg";
                     }}
                   />
                 </div>
-                <h3 className="font-heading text-xl font-semibold group-hover:text-primary transition-colors">
-                  {c.name}
-                </h3>
-                <p className="text-sm text-accent mt-2 inline-flex items-center gap-1">
-                  Explore <ArrowRight size={14} />
-                </p>
+                <div className="p-4 text-center">
+                  <h3 className="font-heading text-sm font-semibold group-hover:text-primary transition-colors leading-snug">
+                    {c.name}
+                  </h3>
+                  <p className="text-xs text-accent mt-1.5 inline-flex items-center gap-1">
+                    Explore <ArrowRight size={12} />
+                  </p>
+                </div>
               </Link>
             ))}
           </div>
@@ -337,8 +346,6 @@ function Home() {
       </div>
       <PartnerMarquee />
 
-      {/* hidden ref to silence unused categories import for tree-shake clarity */}
-      <span className="hidden">{categories.length}</span>
     </>
   );
 }
