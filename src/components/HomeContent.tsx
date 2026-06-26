@@ -263,7 +263,7 @@ export function HomeContent() {
       <section className="relative py-24 text-white text-center">
         <img
           src="/get-in-touch.jpg"
-          alt=""
+          alt="Agriculture machinery ready for export"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-dark/75" />

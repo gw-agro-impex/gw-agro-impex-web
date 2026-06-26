@@ -1,14 +1,35 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Filter, X } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { categories, sortedProducts, type Category } from "../lib/products";
 
 export function ProductsContent() {
-  const [active, setActive] = useState<Category | "All">("All");
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+
+  // Read active category from URL; validate against known categories
+  const rawCategory = searchParams.get("category");
+  const active: Category | "All" =
+    rawCategory && (categories as string[]).includes(rawCategory)
+      ? (rawCategory as Category)
+      : "All";
+
+  function selectCategory(cat: Category | "All") {
+    const params = new URLSearchParams(searchParams.toString());
+    if (cat === "All") {
+      params.delete("category");
+    } else {
+      params.set("category", cat);
+    }
+    const qs = params.toString();
+    router.push(qs ? `/products?${qs}` : "/products", { scroll: false });
+    setMobileFilterOpen(false);
+  }
 
   const filtered = useMemo(() => {
     if (active === "All") return sortedProducts;
@@ -32,10 +53,7 @@ export function ProductsContent() {
           return (
             <li key={c}>
               <button
-                onClick={() => {
-                  setActive(c);
-                  setMobileFilterOpen(false);
-                }}
+                onClick={() => selectCategory(c)}
                 className={`w-full flex items-center justify-between text-left px-3 py-2.5 rounded-md text-sm transition-all duration-200 ${
                   isActive
                     ? "bg-primary text-white font-semibold"
@@ -60,7 +78,7 @@ export function ProductsContent() {
       <section className="relative h-[34vh] min-h-[240px] flex items-center justify-center text-white text-center">
         <img
           src="/products-hero.jpg"
-          alt=""
+          alt="G&W Agro Impex — tractors, excavators, and farm equipment for export"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-dark/70" />

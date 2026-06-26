@@ -403,7 +403,7 @@ export const products: Product[] = [
   },
   // ─── Mini Excavators ─────────────────────────────────────────────────────
   {
-    slug: "Hyundai-hx35-az",
+    slug: "hyundai-hx35-az",
     name: "Hyundai HX35-AZ",
     fullTitle: "Brand new Hyundai HX35-AZ",
     model: "Hyundai HX35-AZ Mini Excavator",
@@ -412,7 +412,7 @@ export const products: Product[] = [
     shortDesc: "Powerful mini excavator designed for heavy-duty applications.",
   },
   {
-    slug: "Hitachi-zx-70",
+    slug: "hitachi-zx-70",
     name: "Hitachi ZX-70",
     fullTitle: "Brand new Hitachi ZX-70",
     model: "Hitachi ZX-70 Mini Excavator",
@@ -421,7 +421,7 @@ export const products: Product[] = [
     shortDesc: "Powerful mini excavator designed for heavy-duty applications.",
   },
   {
-    slug: "Komatsu-pc-71",
+    slug: "komatsu-pc-71",
     name: "Komatsu PC-71",
     fullTitle: "Brand new Komatsu PC-71",
     model: "Komatsu PC-71 Mini Excavator",

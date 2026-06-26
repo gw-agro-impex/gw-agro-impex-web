@@ -53,7 +53,7 @@ export function ContactContent() {
       <section className="relative h-[40vh] min-h-[280px] flex items-center justify-center text-white text-center">
         <img
           src="/contact-us-bg.jpg"
-          alt=""
+          alt="G&W Agro Impex office and contact information"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-dark/65" />
