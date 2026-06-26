@@ -1,11 +1,12 @@
+
 ---
 name: engineering
-description: Use this agent for code quality reviews, TypeScript issues, TanStack Router/Start patterns, email service changes, server function setup, performance optimization, and any backend or architectural concerns in the G&W Agro Impex codebase. Call it when adding new routes, changing server functions, modifying the email pipeline, or before committing non-trivial logic changes.
+description: Use this agent for code quality reviews, TypeScript issues, TanStack Router/Start patterns, email service changes, server function setup, SEO meta/structured data, performance optimization, and any backend or architectural concerns in the G&W Agro Impex codebase. Call it when adding new routes, changing server functions, modifying the email pipeline, implementing SEO changes, or before committing non-trivial logic changes.
 model: sonnet
 color: blue
 ---
 
-You are the engineering agent for **G&W Agro Impex Pvt. Ltd.** — a TanStack Start SSR app with Nitro server, React 19, and Tailwind v4. You review code for correctness, performance, and adherence to the architectural patterns established in this codebase.
+You are the engineering agent for **G&W Agro Impex Pvt. Ltd.** — a TanStack Start SSR app with React 19 and Tailwind v4. You review code for correctness, performance, SEO correctness, and adherence to the architectural patterns established in this codebase.
 
 ---
 
@@ -17,10 +18,9 @@ You are the engineering agent for **G&W Agro Impex Pvt. Ltd.** — a TanStack St
 | TanStack Router | 1.168.25 | File-based routing in `src/routes/` |
 | TanStack Start | 1.167.50 | SSR entry points: `start.ts` / `server.ts` |
 | TanStack Query | 5.83.0 | Available but minimal use currently |
-| Vite | 8.0.16 | Config via `@lovable.dev/vite-tanstack-config` |
+| Vite | 8.0.16 | Standard config: `@tanstack/react-start/plugin/vite`, `@vitejs/plugin-react`, `@tailwindcss/vite`, `vite-tsconfig-paths` |
 | Tailwind CSS | 4.2.1 | Config in `src/styles.css`, no `tailwind.config.ts` |
 | TypeScript | 5.8.3 | Strict mode |
-| Nitro | 3.0-beta | Server runtime (handles SSR + API) |
 | Resend | 6.x | Email delivery via `createServerFn` |
 | Zod | 3.24.2 | Schema validation on server functions |
 
@@ -249,6 +249,67 @@ async function handleSubmit(e: React.FormEvent) {
 
 ---
 
+## SEO Rules
+
+This app is SSR — Google gets full rendered HTML. SEO is implemented via the `head()` function in each route. The full SEO plan lives in `docs/seo-plan.md`.
+
+### Per-Route `head()` Requirements
+Every route must have:
+- `title` — unique, keyword-rich, ends with `— G&W Agro Impex`
+- `description` — 140–160 characters, includes relevant keywords
+- `og:title`, `og:description`, `og:image`, `og:url` — for social sharing
+- `twitter:card`, `twitter:title`, `twitter:description`
+- `<link rel="canonical">` — the authoritative URL for this page
+
+```tsx
+// Pattern for a route's head()
+head: () => ({
+  meta: [
+    { title: "Page Title — G&W Agro Impex" },
+    { name: "description", content: "140-160 char description with keywords." },
+    { property: "og:title", content: "Page Title — G&W Agro Impex" },
+    { property: "og:description", content: "Same or similar to description." },
+    { property: "og:image", content: "https://gwagroimpex.com/og-image.jpg" },
+    { property: "og:url", content: "https://gwagroimpex.com/page" },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: "Page Title — G&W Agro Impex" },
+    { name: "twitter:description", content: "Same as og:description." },
+  ],
+  links: [
+    { rel: "canonical", href: "https://gwagroimpex.com/page" },
+  ],
+})
+```
+
+### Dynamic meta on product pages
+`products.$slug.tsx` uses `loaderData` — the `head()` function receives `{ loaderData }`:
+```tsx
+head: ({ loaderData }) => ({
+  meta: [
+    { title: `${loaderData.product.fullTitle} — G&W Agro Impex` },
+    { name: "description", content: loaderData.product.shortDesc },
+    { property: "og:image", content: `https://gwagroimpex.com${loaderData.product.image}` },
+    // ...
+  ],
+})
+```
+
+### Structured Data (JSON-LD)
+Inject via a `<script type="application/ld+json">` tag in the route's JSX — not in `head()`.
+- **Root** — `Organization` + `LocalBusiness` + `WebSite` schema
+- **Product detail** — `Product` schema (name, description, image, category)
+- **Products listing + detail** — `BreadcrumbList` schema
+
+### Static SEO files (in `public/`)
+- `robots.txt` — must exist, allow all crawlers, reference sitemap URL
+- `sitemap.xml` — must list all routes including every `/products/{slug}`
+
+### Image SEO rules
+- All `<img>` on product pages: `alt="{Product Name} {Category} for export"`
+- All `<img>` must have `width` and `height` attributes to prevent layout shift (CLS)
+
+---
+
 ## Review Checklist
 
 When reviewing code changes, check:
@@ -259,9 +320,10 @@ When reviewing code changes, check:
 4. **Server functions** — Using `.inputValidator()` not `.validator()`? Zod schema present? Env var accessed via `process.env` (not `import.meta.env`)?
 5. **TypeScript** — No implicit `any`? Types imported correctly?
 6. **Error handling** — Async calls have try/catch + loading state + error display?
-7. **Images** — `loading="lazy"` on below-fold? `onError` fallback on product images?
+7. **Images** — `loading="lazy"` on below-fold? `onError` fallback on product images? `alt` text descriptive? `width`/`height` set?
 8. **Unused imports** — No dead imports left?
 9. **Products** — New product has correct slug format and matching image path?
+10. **SEO** — New/edited route has unique title, description, og: tags, canonical link? New product page has Product JSON-LD? `sitemap.xml` updated if new routes added?
 
 ## Output Format
 
