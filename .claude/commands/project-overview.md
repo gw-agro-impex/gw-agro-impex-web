@@ -19,7 +19,8 @@ If the user passed a specific topic (design, routing, email, products), focus on
 - Lets buyers send product inquiries (two-step modal) and general contact messages
 - Sends inquiry emails to `exports@gwagroimpex.com` via Resend
 
-**Deployed on:** Lovable platform (TanStack Start + Nitro SSR)  
+**Stack:** Next.js 15 App Router + React 19 + Tailwind CSS v4  
+**Deployed on:** Vercel (free tier, full SSR)  
 **Local dev:** `npm run dev` → `http://localhost:3000`
 
 ---
@@ -28,45 +29,54 @@ If the user passed a specific topic (design, routing, email, products), focus on
 
 ```
 src/
-├── routes/                    # Pages (file-based routing)
-│   ├── __root.tsx             # Root layout: Navbar + Footer + WhatsApp + head tags
-│   ├── index.tsx              # / — Home (hero, about, categories, featured, CTA, testimonials)
-│   ├── products.tsx           # /products — Listing with sidebar filter + child route parent
-│   ├── products.$slug.tsx     # /products/:slug — Product detail page
-│   └── contact.tsx            # /contact — Info cards + Google Maps + contact form
+├── app/                           # Next.js App Router root (inside src/)
+│   ├── layout.tsx                 # Root layout: Navbar + Footer + WhatsApp + fonts + metadata
+│   ├── page.tsx                   # / — Home (renders HomeContent)
+│   ├── globals.css                # Tailwind v4 config + design tokens + global styles
+│   ├── not-found.tsx              # 404 page
+│   ├── error.tsx                  # Error boundary (client component)
+│   ├── products/
+│   │   ├── page.tsx               # /products — renders ProductsContent
+│   │   └── [slug]/
+│   │       └── page.tsx           # /products/:slug — generateMetadata + ProductDetailContent
+│   ├── contact/
+│   │   └── page.tsx               # /contact — renders ContactContent
+│   └── api/
+│       └── inquiries/
+│           ├── product/route.ts   # POST /api/inquiries/product
+│           └── contact/route.ts   # POST /api/inquiries/contact
 │
 ├── components/
-│   ├── Navbar.tsx             # Sticky header — desktop nav + mobile hamburger
-│   ├── Footer.tsx             # 4-col footer: brand, explore links, categories, contact
-│   ├── ProductCard.tsx        # Reusable card: image + category badge + name + inquiry button
-│   ├── InquiryModal.tsx       # 2-step inquiry modal: order details → contact info → success
-│   ├── StatsTicker.tsx        # 4-stat dark band (500+ products, 1000+ clients…)
-│   ├── PartnerMarquee.tsx     # Auto-scrolling brand names strip (CSS animation)
-│   └── WhatsAppButton.tsx     # Fixed bottom-right circle, tooltip on hover
+│   ├── Navbar.tsx                 # Sticky header — desktop nav + mobile hamburger
+│   ├── Footer.tsx                 # 4-col footer: brand, explore, categories, contact
+│   ├── HomeContent.tsx            # Home page sections (hero, about, categories, testimonials)
+│   ├── ProductsContent.tsx        # Products listing — sidebar filter + grid (client component)
+│   ├── ProductDetailContent.tsx   # Product detail — specs, variants, related products
+│   ├── ContactContent.tsx         # Contact form + Google Maps embed
+│   ├── ProductCard.tsx            # Reusable card: image + name + inquiry button
+│   ├── InquiryModal.tsx           # 2-step inquiry modal: order details → contact info → success
+│   ├── StatsTicker.tsx            # 4-stat dark band
+│   ├── PartnerMarquee.tsx         # Auto-scrolling brand names strip (CSS animation)
+│   └── WhatsAppButton.tsx         # Fixed bottom-right circle, tooltip on hover
 │
 ├── lib/
-│   ├── products.ts            # Product catalog: types, 30+ products, categories, getProduct()
-│   ├── email.ts               # Server functions: sendProductInquiry, sendContactInquiry + HTML templates
-│   └── utils.ts               # cn() helper (clsx + tailwind-merge)
+│   ├── products.ts                # Product catalog: types, 30+ products, categories, getProduct()
+│   ├── email-server.ts            # Zod schemas + send functions + HTML email templates
+│   └── utils.ts                   # cn() helper (clsx + tailwind-merge)
 │
-├── assets/
-│   └── gw-logo.jpeg           # Logo — imported directly for Vite fingerprinting
-│
-└── styles.css                 # Tailwind v4 config + design tokens + global base styles
+└── assets/
+    └── gw-logo.jpeg               # Logo — used with next/image
 
 public/
-├── products/                  # Product images: {slug}.jpg, category-*.jpg, placeholder.svg
-├── favicon.svg                # SVG favicon (from company logo)
-├── hero-video.mp4             # Home hero background video
-├── about-image-v2.png         # About section image
-├── get-in-touch.jpg           # CTA banner background
-├── products-hero.jpg          # Products page hero background
-├── contact-us-bg.jpg          # Contact page hero background
-└── review-1/2/3.jpg           # Testimonial card backgrounds
+├── products/                      # Product images: {slug}.jpg, category-*.jpg, placeholder.svg
+├── favicon.svg
+├── hero-video.mp4                 # Home hero background video
+├── about-image-v2.png
+├── get-in-touch.jpg               # CTA banner background
+├── products-hero.jpg
+├── contact-us-bg.jpg
+└── review-1/2/3.jpg               # Testimonial card backgrounds
 ```
-
-**Auto-generated — never edit:**
-- `src/routeTree.gen.ts` — regenerated by `@tanstack/router-plugin` on dev restart
 
 ---
 
@@ -108,25 +118,35 @@ condition ? "bg-primary" : "bg-muted"
 
 ## Routing — How Pages Work
 
-TanStack Router v1 with file-based routing. Route files map directly to URLs:
+Next.js App Router. Route files map directly to URLs:
 
 | File | URL |
 |---|---|
-| `routes/index.tsx` | `/` |
-| `routes/products.tsx` | `/products` |
-| `routes/products.$slug.tsx` | `/products/cat-323d3`, `/products/jd-5130m`, etc. |
-| `routes/contact.tsx` | `/contact` |
+| `src/app/page.tsx` | `/` |
+| `src/app/products/page.tsx` | `/products` |
+| `src/app/products/[slug]/page.tsx` | `/products/cat-323d3`, `/products/jd-5130m`, etc. |
+| `src/app/contact/page.tsx` | `/contact` |
 
-**Child route gotcha:** `products.$slug.tsx` is a child of `products.tsx`. When navigating to `/products/something`, TanStack Router renders `products.tsx` first. Since there's no shared layout, `products.tsx` detects the child and renders `<Outlet />` instead of the listing:
-```tsx
-const pathname = useRouterState({ select: (s) => s.location.pathname })
-if (pathname.startsWith("/products/")) return <Outlet />
+### Server vs Client Component Split
+
+`export const metadata` and `"use client"` cannot be in the same file. Every interactive page uses a two-file pattern:
+
+```
+src/app/contact/page.tsx            ← Server: exports metadata, renders <ContactContent />
+src/components/ContactContent.tsx   ← "use client": all useState, event handlers, fetch calls
 ```
 
 **Adding a new page:**
-1. Create `src/routes/my-page.tsx`
-2. Restart dev server — `routeTree.gen.ts` auto-regenerates
-3. Use `createFileRoute("/my-page")({ head, component })`
+1. Create `src/app/my-page/page.tsx` — export `metadata` + render a content component
+2. Create `src/components/MyPageContent.tsx` with `"use client"` if it needs interactivity
+3. No route registration needed — Next.js auto-discovers it
+
+### Path Alias
+`@/*` → `src/*`. Always use it in `src/app/` imports:
+```tsx
+import { Navbar } from "@/components/Navbar";
+import { getProduct } from "@/lib/products";
+```
 
 ---
 
@@ -144,7 +164,7 @@ Everything is in `src/lib/products.ts`.
 1. Add to `Category` union type
 2. Add to `categories` array
 3. Add to `sortedProducts` sort order
-4. Optionally: add `public/products/category-{name}.jpg` + register in `CATEGORY_IMAGES` in `index.tsx`
+4. Optionally: add `public/products/category-{name}.jpg` + register in `CATEGORY_IMAGES` in `src/components/HomeContent.tsx`
 
 **Product fields:**
 - Required: `slug`, `name`, `fullTitle`, `category`, `image`, `shortDesc`
@@ -158,23 +178,23 @@ Everything is in `src/lib/products.ts`.
 Two flows, both go to `exports@gwagroimpex.com`:
 
 **Product inquiry** (from `InquiryModal.tsx`):
-- User fills: quantity, unit, delivery country, remarks, file attachment
+- User fills: quantity, unit, delivery country, remarks, optional file
 - Step 2: name, company, email, phone
-- Calls `sendProductInquiry` server function → Resend API → branded HTML email
+- `fetch('/api/inquiries/product', { method: 'POST' })` → `src/app/api/inquiries/product/route.ts` → Resend
 
-**Contact form** (from `contact.tsx`):
+**Contact form** (from `ContactContent.tsx`):
 - Fields: name, company, email, phone, reason (dropdown), message
-- Calls `sendContactInquiry` server function → Resend API → branded HTML email
+- `fetch('/api/inquiries/contact', { method: 'POST' })` → `src/app/api/inquiries/contact/route.ts` → Resend
 
 **Environment variable required:**
 ```
 RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx
 ```
 - Local: add to `.env` (already gitignored)
-- Production: add in Lovable platform environment settings
+- Production: add in Vercel environment variable settings
 - Domain `gwagroimpex.com` must be verified in Resend dashboard for the `from` address to work
 
-**Email templates** are pure HTML strings in `src/lib/email.ts`. Reuse the `base()`, `row()`, and `sectionHeading()` helpers for new email types.
+**Email templates** are pure HTML strings in `src/lib/email-server.ts`. Reuse the `base()`, `row()`, and `sectionHeading()` helpers for new email types.
 
 ---
 
@@ -191,19 +211,18 @@ npm run lint      # ESLint
 Drop `public/products/{slug}.jpg` — no import needed, served directly at `/products/{slug}.jpg`.
 
 ### Change the WhatsApp number
-Edit the `href` in `src/components/WhatsAppButton.tsx` and the WhatsApp link in `src/routes/products.$slug.tsx`.
+Edit the `href` in `src/components/WhatsAppButton.tsx` and the WhatsApp link in `src/components/ProductDetailContent.tsx`.
 
 ### Change the contact email destination
-Edit the `TO` constant at the top of `src/lib/email.ts`.
+Edit the `TO` constant at the top of `src/lib/email-server.ts`.
 
 ### Change business info (phone, address)
-- Navbar: `src/components/Navbar.tsx` (Get a Quote link)
 - Footer: `src/components/Footer.tsx` (contact column)
-- Contact page: `src/routes/contact.tsx` (info cards)
-- Email templates: `src/lib/email.ts` (footer)
+- Contact page: `src/components/ContactContent.tsx` (info cards)
+- Email templates: `src/lib/email-server.ts` (footer)
 
 ### Update Google Maps location
-In `src/routes/contact.tsx`, edit the `src` on the `<iframe>`:
+In `src/components/ContactContent.tsx`, edit the `src` on the `<iframe>`:
 ```tsx
 src="https://maps.google.com/maps?q=LAT,LNG&z=15&output=embed"
 ```
@@ -220,9 +239,7 @@ Current coords: `18.839812, 74.272280` (Amdabad, Shirur)
 | Agent | When to use |
 |---|---|
 | `design-guardian` | After any UI/visual change — checks design token usage, fonts, responsive patterns, Tailwind v4 rules |
-| `engineering` | After logic changes — checks routing patterns, server functions, hydration safety, TypeScript, email service |
-
-To invoke an agent, use the Agent tool with `subagent_type: "design-guardian"` or `subagent_type: "engineering"`.
+| `engineering` | After logic changes — checks routing patterns, API routes, hydration safety, TypeScript, email service |
 
 ---
 
@@ -230,10 +247,13 @@ To invoke an agent, use the Agent tool with `subagent_type: "design-guardian"` o
 
 | Decision | Why |
 |---|---|
+| `src/app/` not root `app/` | Keeps root directory clean; Next.js supports `src/` convention natively |
+| `@/*` alias maps to `src/*` | Avoids fragile `../../` relative paths in `src/app/` files |
 | No `tailwind.config.ts` | Tailwind v4 uses `@theme` blocks in CSS — config file would conflict |
-| `suppressHydrationWarning` on `<head>` | Browser code locator extensions inject attributes that cause React hydration mismatch |
-| `<span>` instead of `<dt>`/`<dd>` in specs tables | `dt`/`dd` outside `<dl>` is invalid HTML — browser restructures DOM, breaking React hydration |
-| Logo imported as `.jpeg` not `.asset.json` | The `.asset.json` had a Lovable CDN URL that only resolves on Lovable's servers, 404 elsewhere |
+| `suppressHydrationWarning` on `<head>` | Browser code-locator extensions inject attributes that cause React hydration mismatch |
+| `"use client"` on all interactive components | Next.js App Router defaults to Server Components — hooks and event handlers require client opt-in |
+| Page split pattern (page.tsx + Content.tsx) | `export const metadata` and `"use client"` cannot coexist in one file |
+| `<span>` instead of `<dt>`/`<dd>` in spec tables | `dt`/`dd` outside `<dl>` is invalid HTML — browser restructures DOM, breaking hydration |
 | No `overflow-hidden` on home hero | The floating info card uses `-bottom-8` extending below the section — clipping breaks the layout |
-| All 40 shadcn/ui packages removed | None were used by app code — dead weight in bundle |
-| Resend for email | 3k free/month, great deliverability, works with Nitro server functions |
+| Resend via API routes | 3k free emails/month, great deliverability, works cleanly with Next.js Route Handlers |
+| Logo uses `next/image` | Handles sizing, optimization, and static import interop automatically |

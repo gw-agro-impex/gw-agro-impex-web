@@ -1,7 +1,8 @@
+"use client";
+
 import { useState, useRef } from "react";
 import { X, ArrowLeft, Upload, ChevronDown, Check, Loader2 } from "lucide-react";
 import { cn } from "../lib/utils";
-import { sendProductInquiry } from "../lib/email";
 
 export type InquiryProduct = {
   name: string;
@@ -272,8 +273,10 @@ export function InquiryModal({ isOpen, onClose, product }: Props) {
     setSending(true);
     setError("");
     try {
-      await sendProductInquiry({
-        data: {
+      const res = await fetch("/api/inquiries/product", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           productName: product.name,
           productImage: product.image,
           quantity: qty,
@@ -285,8 +288,12 @@ export function InquiryModal({ isOpen, onClose, product }: Props) {
           email,
           phonePrefix: prefix,
           phone,
-        },
+        }),
       });
+      if (!res.ok) {
+        const json = await res.json().catch(() => ({}));
+        throw new Error((json as { error?: string }).error ?? "Failed to send");
+      }
       setDone(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to send. Please try again.");

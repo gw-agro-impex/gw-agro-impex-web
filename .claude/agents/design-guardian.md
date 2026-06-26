@@ -11,7 +11,7 @@ You are the design guardian for **G&W Agro Impex Pvt. Ltd.** — an agriculture 
 
 ## Design System Reference
 
-### Color Tokens (defined in `src/styles.css` @theme)
+### Color Tokens (defined in `src/app/globals.css` @theme)
 All colors are used as Tailwind utilities — never raw hex values in className.
 
 | Token | Hex | Utility classes | When to use |
@@ -53,8 +53,8 @@ All colors are used as Tailwind utilities — never raw hex values in className.
    // ✅ CORRECT
    condition ? "text-primary" : "text-muted-foreground"
    ```
-2. **Config is in `src/styles.css`** — there is no `tailwind.config.ts`. Do not create one.
-3. **No `@import` in CSS** — fonts are loaded via `<link>` in `__root.tsx` head.
+2. **Config is in `src/app/globals.css`** — there is no `tailwind.config.ts`. Do not create one.
+3. **No `@import` in CSS for fonts** — fonts are loaded via `<link>` in `src/app/layout.tsx` head.
 4. Use `border-border` not `border-gray-200` or `border-neutral-200`.
 
 ---
@@ -125,7 +125,7 @@ text-primary  // icon color
 
 **Modal overlay:**
 ```tsx
-fixed inset-0 z-[100] flex items-center justify-center p-4
+fixed inset-0 z-100 flex items-center justify-center p-4
 // backdrop: absolute inset-0 bg-black/50 backdrop-blur-sm
 // panel: relative z-10 w-full max-w-md bg-background rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto
 ```
@@ -144,7 +144,7 @@ fixed inset-0 z-[100] flex items-center justify-center p-4
 ### `cn()` Utility
 Always use `cn()` from `src/lib/utils.ts` when combining conditional classes:
 ```tsx
-import { cn } from "../lib/utils";
+import { cn } from "@/lib/utils";
 cn("base-class", condition && "conditional-class", otherCondition ? "a" : "b")
 ```
 

@@ -1,5 +1,8 @@
+"use client";
+
 import { Phone, Mail, MapPin, Send } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
+import Image from "next/image";
 import logoSrc from "../assets/gw-logo.jpeg";
 import { categories } from "../lib/products";
 
@@ -9,37 +12,29 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <img src={logoSrc} alt="G&W Agro Impex" className="h-12 w-auto bg-white rounded p-1" />
+            <Image src={logoSrc} alt="G&W Agro Impex" className="h-12 w-auto bg-white rounded p-1" />
             <span className="font-heading font-bold text-lg text-white">G&amp;W Agro Impex</span>
           </div>
           <p className="text-sm leading-relaxed mb-4">
             Exporting premium tractors and agriculture machinery to farms and dealers around the
             world.
           </p>
-          {/* <div className="flex gap-3">
-            {[Twitter, Facebook, Instagram].map((Icon, i) => (
-              <a key={i} href="#" className="w-9 h-9 grid place-items-center rounded-full bg-white/10 hover:bg-primary transition-all duration-200">
-                <Icon size={16} />
-              </a>
-            ))}
-          </div> */}
         </div>
         <div>
           <h4 className="text-white font-heading text-lg mb-5">Explore</h4>
           <ul className="space-y-2 text-sm">
             <li>
-              <Link to="/" className="hover:text-accent">
+              <Link href="/" className="hover:text-accent">
                 Home
               </Link>
             </li>
             <li>
-              <Link to="/products" className="hover:text-accent">
+              <Link href="/products" className="hover:text-accent">
                 Our Products
               </Link>
             </li>
-            {/* <li><Link to="/services" className="hover:text-accent">Services</Link></li> */}
             <li>
-              <Link to="/contact" className="hover:text-accent">
+              <Link href="/contact" className="hover:text-accent">
                 Contact
               </Link>
             </li>
@@ -50,7 +45,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm">
             {categories.map((cat) => (
               <li key={cat}>
-                <Link to="/products" className="hover:text-accent transition-colors">
+                <Link href="/products" className="hover:text-accent transition-colors">
                   {cat}
                 </Link>
               </li>
