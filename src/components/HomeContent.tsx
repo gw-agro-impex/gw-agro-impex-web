@@ -121,24 +121,26 @@ export function HomeContent() {
             </Link>
           </div>
         </div>
-        <div className="absolute -bottom-8 left-4 right-4 md:left-16 md:right-16 z-10">
-          <div className="bg-background text-foreground shadow-2xl rounded-xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
-            {[
-              { Icon: Globe, label: "Global Network — 20+ Countries" },
-              { Icon: Truck, label: "Door-to-Door Shipping" },
-              { Icon: ShieldCheck, label: "Certified Export Quality" },
-            ].map(({ Icon, label }) => (
-              <div key={label} className="flex items-center gap-3 p-5">
-                <Icon className="text-primary shrink-0" size={26} />
-                <p className="font-heading text-base md:text-lg font-semibold">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
+      {/* Info strip — floats up over hero on md+, sits naturally on mobile */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 md:-mt-8">
+        <div className="bg-background text-foreground shadow-2xl rounded-xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+          {[
+            { Icon: Globe, label: "Global Network — 20+ Countries" },
+            { Icon: Truck, label: "Door-to-Door Shipping" },
+            { Icon: ShieldCheck, label: "Certified Export Quality" },
+          ].map(({ Icon, label }) => (
+            <div key={label} className="flex items-center gap-3 p-5">
+              <Icon className="text-primary shrink-0" size={26} />
+              <p className="font-heading text-base md:text-lg font-semibold">{label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* 2. About */}
-      <section className="pt-32 pb-24 bg-background">
+      <section className="pt-8 md:pt-16 pb-24 bg-background">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-3">
