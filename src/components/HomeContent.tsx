@@ -60,21 +60,21 @@ const featured = sortedProducts.slice(0, 4);
 
 const testimonials = [
   {
-    name: "Pratik Jagdale",
-    role: "Farm Owner, India",
+    name: "David Smith",
+    role: "Farm Owner, UK",
     quote:
       "G&W Agro Impex delivered our tractors on time, with full customs support. Outstanding service.",
     image: "/review-1.jpg",
   },
   {
-    name: "Navnath Thorath",
-    role: "Importer, India",
+    name: "Thomas Jones",
+    role: "Importer, USA",
     quote: "Reliable partner with consistent quality and great communication throughout.",
     image: "/review-2.jpg",
   },
   {
-    name: "D Shendkar",
-    role: "Dealer, India",
+    name: "D George",
+    role: "Dealer, USA",
     quote: "Best pricing and a true global network. We expanded our business thanks to them.",
     image: "/review-3.jpg",
   },
