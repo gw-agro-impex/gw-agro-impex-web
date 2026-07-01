@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Check, Send, ArrowLeft, Truck, ShieldCheck, Globe } from "lucide-react";
 import { sortedProducts, type Product } from "../lib/products";
@@ -9,6 +10,7 @@ import { InquiryModal } from "./InquiryModal";
 
 export function ProductDetailContent({ product }: { product: Product }) {
   const [modalOpen, setModalOpen] = useState(false);
+  const [imgSrc, setImgSrc] = useState(product.image);
 
   const related = sortedProducts
     .filter((p) => p.category === product.category && p.slug !== product.slug)
@@ -40,13 +42,14 @@ export function ProductDetailContent({ product }: { product: Product }) {
             {/* LEFT — image + quick-spec readout */}
             <div className="lg:sticky lg:top-24 space-y-4">
               <div className="relative rounded-2xl overflow-hidden bg-muted aspect-[4/3] border border-border">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="w-full h-full object-cover"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = "/products/placeholder.svg";
-                  }}
+                <Image
+                  src={imgSrc}
+                  alt={`${product.name} — ${product.category}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
+                  className="object-cover"
+                  onError={() => setImgSrc("/products/placeholder.svg")}
                 />
                 <span className="absolute top-4 left-4 bg-primary text-white text-[11px] font-semibold px-3 py-1.5 rounded-full uppercase tracking-wider">
                   {product.category}

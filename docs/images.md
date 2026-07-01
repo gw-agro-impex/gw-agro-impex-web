@@ -2,37 +2,130 @@
 
 All images the site needs, where they live, and what to name them.
 
+> **Stack note:** This is a Next.js 15 App Router project. All images in `public/` are served directly at the root URL — no build step needed. Drop the file in, it works.
+
 ---
 
 ## Logo
 
 | File | Location | Used in |
 |---|---|---|
-| `gw-logo.jpeg` | `src/assets/gw-logo.jpeg` | Navbar — imported directly via Vite |
+| `logo.svg` | `public/logo.svg` | Navbar (`<img src="/logo.svg">`) + Footer (same, white via CSS filter) |
 
-**Rule:** Logo stays in `src/assets/` as a Vite-managed asset. Do not move to `public/`. Vite adds a content hash at build time for cache busting.
+**Rules:**
+- Used as a plain `<img>` tag — **do not use `next/image`** for this file (SVGs don't need optimisation)
+- In the Footer (dark background), Tailwind classes `brightness-0 invert` make it render white
+- The SVG has brand colors (`#2E7D32` green, `#F9A825` amber, `#1C1C1C` dark) applied directly to its path elements
+- Do not move to `src/assets/` — that folder has been removed
+
+---
+
+## Social / SEO Images
+
+| File | Location | Size | Used in |
+|---|---|---|---|
+| `og-image.jpg` | `public/og-image.jpg` | 1200 × 630 px | Default OG + Twitter card on all pages |
+| `apple-touch-icon.png` | `public/apple-touch-icon.png` | 180 × 180 px | iOS home screen icon |
+| `favicon.svg` | `public/favicon.svg` | Any (vector) | Browser tab icon |
+
+---
+
+## Page Hero / Background Images
+
+| File | Location | Used in |
+|---|---|---|
+| `hero-video.mp4` | `public/hero-video.mp4` | Home page — full-screen background video |
+| `hero-poster.jpg` | `public/hero-poster.jpg` | Home page — video poster (shown before video loads) |
+| `about-image-v2.png` | `public/about-image-v2.png` | Home about section + About page hero |
+| `products-hero.jpg` | `public/products-hero.jpg` | Products listing page hero |
+| `contact-us-bg.jpg` | `public/contact-us-bg.jpg` | Contact page hero |
+| `get-in-touch.jpg` | `public/get-in-touch.jpg` | Home page full-width CTA banner background |
+
+---
+
+## Testimonial Backgrounds
+
+**Folder:** `public/`  
+**Used in:** `HomeContent.tsx` — `testimonials` array
+
+| Person | Filename |
+|---|---|
+| Pratik Jagdale | `review-1.jpg` |
+| Navnath Thorath | `review-2.jpg` |
+| D Shendkar | `review-3.jpg` |
+
+---
+
+## Brand Logos
+
+**Folder:** `public/brands/`  
+**Served at:** `/brands/{slug}.png`  
+**Format:** PNG with transparent background (preferred) or white background  
+**Recommended size:** 200 × 80 px (displayed at max-h-10, max-w-full inside a 144 × 80 container)
+
+Used in: `HomeContent.tsx` — `BRAND_LOGOS` array on the home page "Trusted Manufacturers" section. Each card attempts to load `/brands/{slug}.png` and falls back to the brand name as text if the file is missing.
+
+| Brand | Filename | Status |
+|---|---|---|
+| John Deere | `john-deere.png` | ⬜ Missing |
+| Kubota | `kubota.png` | ⬜ Missing |
+| Massey Ferguson | `massey-ferguson.png` | ⬜ Missing |
+| New Holland | `new-holland.png` | ⬜ Missing |
+| Mahindra | `mahindra.png` | ⬜ Missing |
+| TAFE | `tafe.png` | ⬜ Missing |
+| Solis | `solis.png` | ⬜ Missing |
+| Yanmar | `yanmar.png` | ⬜ Missing |
+| Deutz-Fahr | `deutz-fahr.png` | ⬜ Missing |
+| Caterpillar | `caterpillar.png` | ⬜ Missing |
+| JCB | `jcb.png` | ⬜ Missing |
+| Hitachi | `hitachi.png` | ⬜ Missing |
+| Komatsu | `komatsu.png` | ⬜ Missing |
+| Volvo | `volvo.png` | ⬜ Missing |
+| Hyundai | `hyundai.png` | ⬜ Missing |
+| SANY | `sany.png` | ⬜ Missing |
+| XCMG | `xcmg.png` | ⬜ Missing |
+| Kobelco | `kobelco.png` | ⬜ Missing |
+| Bobcat | `bobcat.png` | ⬜ Missing |
+| Case | `case.png` | ⬜ Missing |
+| Hamm | `hamm.png` | ⬜ Missing |
+| Bull | `bull.png` | ⬜ Missing |
+
+**How to add a logo:**
+1. Create `public/brands/` folder if it doesn't exist
+2. Name the file exactly as shown above (lowercase, hyphens, `.png`)
+3. The site picks it up automatically — no code changes needed
 
 ---
 
 ## Product Images
 
 **Folder:** `public/products/`  
-**Served at:** `/products/{filename}` (no build step needed — drop file, it works)  
-**Format:** `.jpg` or `.webp` recommended — `.png` also works  
-**Recommended size:** 1200 × 900 px, 4:3 ratio (matches the card aspect ratio)
+**Served at:** `/products/{filename}`  
+**Format:** `.jpg` or `.webp` (PNG works but is larger)  
+**Recommended size:** 1200 × 900 px, 4:3 ratio — matches the card `aspect-[4/3]`
 
-If a product image file is missing, the card automatically shows `placeholder.svg`.
+If a product image file is missing, the card and detail page automatically show `public/products/placeholder.svg` (via `onError` fallback — do not delete this file).
+
+The `image` field in `src/lib/products.ts` contains the full path e.g. `/products/cat-323d3.jpg`. The slug and filename should match.
 
 ### Excavators
 
-| Product | Filename |
+| Product | Slug / Filename |
 |---|---|
 | Caterpillar 323D3 Hydraulic Excavator | `cat-323d3.jpg` |
 | Caterpillar 320GC | `cat-320gc.jpg` |
 
+### Mini Excavators
+
+| Product | Slug / Filename |
+|---|---|
+| Hyundai HX35AZ | `hyundai-hx35-az.jpg` |
+| Hitachi ZX-70 | `hitachi-zx-70.jpg` |
+| Komatsu PC-71 | `komatsu-pc-71.jpg` |
+
 ### Backhoe / Wheel Loader
 
-| Product | Filename |
+| Product | Slug / Filename |
 |---|---|
 | JCB 3CX Pro | `jcb-3cx-pro.jpg` |
 | JCB 3DX Plus / Super | `jcb-3dx-plus-super.jpg` |
@@ -40,7 +133,7 @@ If a product image file is missing, the card automatically shows `placeholder.sv
 
 ### Tractors & Attachments
 
-| Product | Filename |
+| Product | Slug / Filename |
 |---|---|
 | John Deere 5130M | `jd-5130m.jpg` |
 | John Deere 5075E PowerTech | `jd-5075e.jpg` |
@@ -49,19 +142,41 @@ If a product image file is missing, the card automatically shows `placeholder.sv
 | Massey Ferguson MF 245 DI | `mf-245-di.jpg` |
 | Massey Ferguson MF 241 DI | `mf-241-di.jpg` |
 | Massey Ferguson MF 6028 | `mf-6028.jpg` |
-| Kubota MU4501 / MU5502 | `kubota-mu4501-mu5502.jpg` |
+| Kubota L4508 | `kubota-l4508.jpg` |
 | New Holland WORKMASTER 105 | `nh-workmaster-105.jpg` |
 
 ### Skid Steer
 
-| Product | Filename |
+| Product | Slug / Filename |
 |---|---|
 | Bobcat S450 | `bobcat-s450.jpg` |
 | Bobcat S130 | `bobcat-s130.jpg` |
 
+### Soil Compactors
+
+| Product | Slug / Filename |
+|---|---|
+| Hamm 311 | `hamm-311.jpg` |
+| Hamm HD99 | `hamm-hd99.jpg` |
+| Hamm 311D | `hamm-311d.jpg` |
+
+### Trucks
+
+| Product | Slug / Filename |
+|---|---|
+| Caterpillar 777 | `cat-777.jpg` |
+| Komatsu 785 | `komatsu-785.jpg` |
+| Komatsu HD465-7R | `komatsu-hd465-7r.jpg` |
+
+### Motor Graders
+
+| Product | Slug / Filename |
+|---|---|
+| Caterpillar 120K | `cat-120k.jpg` |
+
 ### Generators / Engine
 
-| Product | Filename |
+| Product | Slug / Filename |
 |---|---|
 | Caterpillar 3512B Generator | `cat-3512b-generator.jpg` |
 
@@ -70,53 +185,17 @@ If a product image file is missing, the card automatically shows `placeholder.sv
 ## Home Page — Category Cards
 
 **Folder:** `public/products/`  
-**Recommended size:** 700 × 700 px (displayed square, aspect-square)
+**Recommended size:** 700 × 700 px (displayed at `aspect-[4/3]`, object-contain)
 
-| Category card | Filename |
+These are shown in the horizontal scroll category strip on the home page. If a category image is missing, the code falls back to the first product image in that category.
+
+| Category | Filename |
 |---|---|
 | Tractors & Attachments | `category-tractors.jpg` |
 | Excavators | `category-excavators.jpg` |
 | Backhoe & Wheel Loaders | `category-backhoe.jpg` |
 
----
-
-## Home Page — Other Sections
-
-These are currently served from external URLs (Pexels / Unsplash).  
-Replace them by adding files to `public/` and updating the constants in `src/routes/index.tsx`.
-
-| Section | Constant in code | Replace with |
-|---|---|---|
-| Hero background video | `HERO_VIDEO` | `public/hero-video.mp4` → `/hero-video.mp4` |
-| Hero video poster (still image) | `HERO_POSTER` | `public/hero-poster.jpg` → `/hero-poster.jpg` |
-| About section photo | `ABOUT_IMAGE` | `public/about-image.jpg` → `/about-image.jpg` |
-
----
-
-## Services Page
-
-File: `src/routes/services.tsx` — images are inline `src` strings.
-
-| Section | Current | Replace with |
-|---|---|---|
-| Hero background | Unsplash tractor | `public/services-hero.jpg` → `/services-hero.jpg` |
-| Service cards (×4) | Unsplash | `public/service-{name}.jpg` |
-| Mission section bg | Unsplash | `public/services-mission.jpg` |
-| Feature section photo | Unsplash | `public/services-feature.jpg` |
-| Tab images (×9) | Unsplash | `public/gallery-{category}-{n}.jpg` |
-
----
-
-## Testimonials
-
-File: `src/routes/index.tsx` — `testimonials` array.  
-Each testimonial has an `image` field (currently Unsplash portrait photos).
-
-| Person | Filename |
-|---|---|
-| Ahmed Yusuf | `public/testimonial-ahmed.jpg` |
-| Maria Lopez | `public/testimonial-maria.jpg` |
-| John Patel | `public/testimonial-john.jpg` |
+Other categories (Skid Steer, Soil Compactors, Trucks, Mini Excavators, Motor Graders, Generators) use the first available product image as fallback.
 
 ---
 
@@ -124,15 +203,18 @@ Each testimonial has an `image` field (currently Unsplash portrait photos).
 
 | File | Purpose |
 |---|---|
-| `public/products/placeholder.svg` | Auto-shown when any product image file is missing (via `onError` in `ProductCard` and product detail page) |
+| `public/products/placeholder.svg` | Auto-shown when any product image is missing (via `onError` in `ProductCard.tsx` and `ProductDetailContent.tsx`) |
 
-Do not delete this file.
+**Do not delete this file.**
 
 ---
 
 ## Naming Rules
 
 1. **All lowercase, hyphens only** — no spaces, underscores, or special characters
-2. **Descriptive slug** — should match the product slug in `src/lib/products.ts`
+2. **Slug must match** — product image filename should match the product's `slug` in `src/lib/products.ts`
 3. **Extension matches content** — don't rename a PNG to `.jpg`; use the real format
-4. **Adding a new product** — add the product to `src/lib/products.ts` with `image: "/products/{slug}.jpg"`, then drop the image file into `public/products/`
+4. **Adding a new product:**
+   - Add the product object to `src/lib/products.ts` with `image: "/products/{slug}.jpg"`
+   - Drop the image file into `public/products/{slug}.jpg`
+   - No other changes needed — the card, detail page, sitemap, and search all pick it up automatically

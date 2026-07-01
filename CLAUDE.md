@@ -42,6 +42,7 @@ Routes live in `src/app/` (the `src/` directory convention is used, so Next.js r
 | File | URL |
 |---|---|
 | `src/app/page.tsx` | `/` |
+| `src/app/about/page.tsx` | `/about` |
 | `src/app/products/page.tsx` | `/products` |
 | `src/app/products/[slug]/page.tsx` | `/products/:slug` |
 | `src/app/contact/page.tsx` | `/contact` |
@@ -56,15 +57,17 @@ Routes live in `src/app/` (the `src/` directory convention is used, so Next.js r
 Next.js App Router uses React Server Components by default. Components that use hooks, event handlers, or browser APIs must opt in with `"use client"` at the top.
 
 **Client components (`"use client"`):**
-- `Navbar.tsx` — uses `useState`, `usePathname`
+- `Navbar.tsx` — uses `useState`, `useEffect`, `usePathname`; scroll-aware shadow, Ctrl+K search bar
 - `Footer.tsx` — has `onSubmit` in subscribe form
 - `WhatsAppButton.tsx` — hover state
 - `InquiryModal.tsx` — multi-step form state
 - `ProductCard.tsx` — modal open state, `useRouter`
 - `HomeContent.tsx` — `onError` handlers on images
-- `ProductsContent.tsx` — filter state (`useState`, `useMemo`)
+- `ProductsContent.tsx` — filter state (`useState`, `useMemo`, `useSearchParams`)
 - `ProductDetailContent.tsx` — modal open state
 - `ContactContent.tsx` — form state
+- `AboutContent.tsx` — static content, no hooks (still "use client" for consistency)
+- `SearchModal.tsx` — global search overlay, Ctrl+K / Cmd+K keyboard shortcut
 
 **Server components (no directive):**
 - All `src/app/*/page.tsx` files — export `metadata`, render client content components
@@ -127,17 +130,20 @@ import { getProduct } from "@/lib/products";
 ```
 src/
   app/
-    layout.tsx          Root layout — Navbar, Footer, WhatsApp button, head tags, metadata
+    layout.tsx          Root layout — Navbar, Footer, WhatsApp button, head tags, metadata, JSON-LD
     page.tsx            Home page (renders HomeContent)
     globals.css         Tailwind v4 config + design tokens + global base styles
-    not-found.tsx       404 page
+    sitemap.ts          Generates /sitemap.xml — all static routes + every product slug
+    not-found.tsx       404 page (robots: noindex)
     error.tsx           Error boundary (client component)
+    about/
+      page.tsx          About page (renders AboutContent) — metadata + JSON-LD
     products/
-      page.tsx          Products listing page (renders ProductsContent)
+      page.tsx          Products listing page (renders ProductsContent, wrapped in Suspense)
       [slug]/
-        page.tsx        Product detail page (generateMetadata + renders ProductDetailContent)
+        page.tsx        Product detail — generateMetadata + Product/BreadcrumbList JSON-LD + renders ProductDetailContent
     contact/
-      page.tsx          Contact page (renders ContactContent)
+      page.tsx          Contact page — LocalBusiness JSON-LD + renders ContactContent
     api/
       inquiries/
         product/
@@ -145,33 +151,37 @@ src/
         contact/
           route.ts      POST handler — contact form email via Resend
   components/
-    Navbar.tsx          Sticky header — desktop nav + hamburger mobile menu
-    Footer.tsx          4-column grid footer — categories pulled from products.ts
-    HomeContent.tsx     Home page JSX — hero video, about, categories, featured, testimonials
-    ProductsContent.tsx Products listing — sidebar filter + product grid (client component)
-    ProductDetailContent.tsx  Product detail JSX — specs, sub-models, related products
+    Navbar.tsx          Sticky header — top contact bar, scroll-aware shadow, search bar (opens SearchModal), hamburger mobile menu (closes on route change)
+    Footer.tsx          4-column grid footer — SVG logo (white via CSS filter), categories from products.ts
+    HomeContent.tsx     Home page — hero video, about, categories, featured products, testimonials, brand logos grid
+    ProductsContent.tsx Products listing — collapsible accordion sidebar filter (category/brand/HP), URL-based filter state, product grid
+    ProductDetailContent.tsx  Product detail — specs, sub-models, related products, inquiry modal trigger
     ContactContent.tsx  Contact form — info cards, Google Maps embed, form
+    AboutContent.tsx    About page — hero, company overview, vision/mission cards, CTA
     InquiryModal.tsx    Two-step inquiry modal (order details → contact info → success)
-    ProductCard.tsx     Reusable product card — opens InquiryModal on "Send Inquiry"
-    PartnerMarquee.tsx  Auto-scrolling brand strip (CSS animation, not JS)
+    ProductCard.tsx     Reusable product card — next/image, opens InquiryModal on "Send Inquiry"
+    SearchModal.tsx     Global search overlay — Ctrl+K / Cmd+K, filters all products by name/brand/category
+    PartnerMarquee.tsx  Auto-scrolling brand strip (CSS animation) — used on products page only
     StatsTicker.tsx     4-stat dark section
-    WhatsAppButton.tsx  Fixed bottom-right circle, tooltip on hover
+    WhatsAppButton.tsx  Fixed bottom-right circle, white tooltip on hover
   lib/
-    products.ts         Product catalog — 30+ products, 9 categories, getProduct(slug)
+    products.ts         Product catalog — 30+ products, 9 categories, brand field, hp field (tractors), productBrands export, getProduct(slug)
     email-server.ts     Pure email functions + Zod schemas + HTML templates (used by API routes)
     utils.ts            cn() helper
-  assets/
-    gw-logo.jpeg        Logo — imported as Next.js static asset (next/image handles it)
 
 public/
-  products/             Product images: {slug}.jpg, category-*.jpg, placeholder.svg
+  logo.svg              Company logo — proper vector SVG, multicolored with brand palette, used via <img> tag (no next/image needed)
   favicon.svg           SVG favicon
+  apple-touch-icon.png  Apple touch icon (180×180)
+  og-image.jpg          Default OG/Twitter social share image (1200×630)
   hero-video.mp4        Home hero background video
   about-image-v2.png    About section image
   products-hero.jpg     Products page hero
   contact-us-bg.jpg     Contact page hero
   get-in-touch.jpg      CTA banner background
   review-1/2/3.jpg      Testimonial backgrounds
+  products/             Product images: {slug}.jpg, category-*.jpg, placeholder.svg
+  brands/               Brand logo PNGs — {slug}.png (john-deere.png, kubota.png, etc.) — falls back to text if missing
 
 .claude/
   agents/
@@ -217,9 +227,11 @@ Common traps:
 - `<dt>`/`<dd>` outside a `<dl>` — use `<span>` instead
 - `<p>` wrapping block elements — invalid, browser restructures
 
-### Logo import
+### Logo
 
-The logo is imported as `import logoSrc from "../assets/gw-logo.jpeg"` and used with `next/image`. The `Image` component handles sizing and optimisation automatically.
+The logo is `/public/logo.svg` — a proper vector SVG with brand colors applied directly to each path. Used as a plain `<img src="/logo.svg">` tag (no `next/image` needed — SVGs don't benefit from optimization). In the Footer (dark background), `brightness-0 invert` CSS classes render it white. Do not use `next/image` for the SVG logo.
+
+The old `src/assets/gw-logo.jpeg` and its `next/image` static import have been removed.
 
 ### Responsive breakpoint pattern used throughout
 
@@ -262,13 +274,14 @@ RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxx
 
 1. **WhatsApp number** — Confirm the number in `WhatsAppButton.tsx` and `ProductDetailContent.tsx` is the real business WhatsApp.
 2. **Product images** — Some products may still use placeholder images. Replace with real photos in `public/products/`.
-3. **Partner logos** — `PartnerMarquee` shows text brand names. Replace with actual brand logo images.
+3. **Brand logo images** — `HomeContent.tsx` shows brand logos from `/public/brands/{slug}.png`. The folder exists but PNG files need to be placed there. Falls back to text if image missing. See `BRAND_LOGOS` array in `HomeContent.tsx` for the full slug list.
 4. **Inquiry file attachment** — `InquiryModal` has a file upload field (UI only). Wire it up to actually attach the file to the Resend email.
+5. **Product descriptions** — ~15 products have only `shortDesc`, no `description` field. Add 80–150 word descriptions to improve SEO depth.
 
 ### Low Priority / Nice to Have
 
-5. **Animation on scroll** — Consider Intersection Observer-based fade-in for sections (or `motion` library).
-6. **SEO enhancements** — Add `og:image`, canonical tags, JSON-LD structured data, and `robots.txt` / `sitemap.xml`.
+6. **Animation on scroll** — Consider Intersection Observer-based fade-in for sections (or `motion` library).
+7. **Google Search Console** — Submit sitemap and verify ownership after first deploy.
 
 ---
 

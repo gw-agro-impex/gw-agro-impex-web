@@ -2,8 +2,6 @@
 
 import { Phone, Mail, MapPin, Send } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
-import logoSrc from "../assets/gw-logo.jpeg";
 import { categories } from "../lib/products";
 
 export function Footer() {
@@ -12,7 +10,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <Image src={logoSrc} alt="G&W Agro Impex" className="h-12 w-auto bg-white rounded p-1" />
+            <img src="/logo.svg" alt="G&W Agro Impex" className="h-12 w-auto brightness-0 invert" />
             <span className="font-heading font-bold text-lg text-white">G&amp;W Agro Impex</span>
           </div>
           <p className="text-sm leading-relaxed mb-4">

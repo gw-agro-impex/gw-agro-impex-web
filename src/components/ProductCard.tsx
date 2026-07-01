@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Send } from "lucide-react";
-import { useState } from "react";
 import { InquiryModal } from "./InquiryModal";
 
 export function ProductCard({
@@ -20,6 +21,7 @@ export function ProductCard({
 }) {
   const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
+  const [imgSrc, setImgSrc] = useState(image);
 
   return (
     <>
@@ -36,15 +38,15 @@ export function ProductCard({
         className="cursor-pointer bg-background border border-border rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
       >
         {/* Product image */}
-        <div className="aspect-[4/3] overflow-hidden bg-muted">
-          <img
-            src={image}
-            alt={name}
+        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+          <Image
+            src={imgSrc}
+            alt={`${name}${category ? ` — ${category} for export` : ""}`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
             loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = "/products/placeholder.svg";
-            }}
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            onError={() => setImgSrc("/products/placeholder.svg")}
           />
         </div>
 

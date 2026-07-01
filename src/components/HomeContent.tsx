@@ -4,8 +4,32 @@ import Link from "next/link";
 import { Check, Globe, Truck, ShieldCheck, ArrowRight } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { StatsTicker } from "./StatsTicker";
-import { PartnerMarquee } from "./PartnerMarquee";
 import { categories, sortedProducts } from "../lib/products";
+
+const BRAND_LOGOS = [
+  { name: "John Deere", slug: "john-deere" },
+  { name: "Kubota", slug: "kubota" },
+  { name: "Massey Ferguson", slug: "massey-ferguson" },
+  { name: "New Holland", slug: "new-holland" },
+  { name: "Mahindra", slug: "mahindra" },
+  { name: "TAFE", slug: "tafe" },
+  { name: "Solis", slug: "solis" },
+  { name: "Yanmar", slug: "yanmar" },
+  { name: "Deutz-Fahr", slug: "deutz-fahr" },
+  { name: "Caterpillar", slug: "caterpillar" },
+  { name: "JCB", slug: "jcb" },
+  { name: "Hitachi", slug: "hitachi" },
+  { name: "Komatsu", slug: "komatsu" },
+  { name: "Volvo", slug: "volvo" },
+  { name: "Hyundai", slug: "hyundai" },
+  { name: "SANY", slug: "sany" },
+  { name: "XCMG", slug: "xcmg" },
+  { name: "Kobelco", slug: "kobelco" },
+  { name: "Bobcat", slug: "bobcat" },
+  { name: "Case", slug: "case" },
+  { name: "Hamm", slug: "hamm" },
+  { name: "Bull", slug: "bull" },
+];
 
 const HERO_VIDEO = "/hero-video.mp4";
 const HERO_POSTER = "/hero-poster.jpg";
@@ -77,11 +101,10 @@ export function HomeContent() {
             G&amp;W Agro Impex Pvt. Ltd.
           </p>
           <h1 className="font-heading font-bold text-3xl sm:text-5xl md:text-7xl leading-[1.05] max-w-4xl">
-            Agriculture Machinery <span className="text-accent">Export</span> Worldwide
+            Global Exporter of New &amp; Used <span className="text-accent">Heavy Machinery</span> from India
           </h1>
           <p className="mt-6 max-w-xl text-white/85 text-lg">
-            Premium tractors and farm machinery shipped from India to 20+ countries — with
-            end-to-end logistics, customs and after-sales support.
+            Your trusted global partner for premium tractors, agricultural implements, mining equipment, construction machinery, industrial systems, and genuine spare parts.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -318,18 +341,40 @@ export function HomeContent() {
         </div>
       </section>
 
-      {/* 8. Brand strip above footer */}
-      <div className="bg-background pt-4">
-        <div className="text-center pb-6">
-          <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-2">
+      {/* 8. Brands section */}
+      <section className="py-16 bg-background">
+        <div className="max-w-7xl mx-auto px-4">
+          <p className="text-accent font-heading tracking-[0.3em] uppercase text-xs mb-3 text-center">
             Our Brands
           </p>
-          <h2 className="font-heading text-3xl md:text-4xl font-bold">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-center mb-12">
             Trusted Manufacturers We Work With
           </h2>
+          <div className="flex flex-wrap justify-center gap-4">
+            {BRAND_LOGOS.map((b) => (
+              <div
+                key={b.slug}
+                className="bg-muted border border-border rounded-xl flex items-center justify-center p-4 w-36 h-20 hover:shadow-md hover:border-primary/30 transition-all duration-200"
+              >
+                <img
+                  src={`/brands/${b.slug}.png`}
+                  alt={b.name}
+                  className="max-h-10 max-w-full object-contain"
+                  onError={(e) => {
+                    const el = e.currentTarget;
+                    el.style.display = "none";
+                    const span = el.nextElementSibling as HTMLElement | null;
+                    if (span) span.style.display = "block";
+                  }}
+                />
+                <span className="hidden font-heading font-semibold text-[11px] tracking-wider text-foreground/70 text-center leading-tight">
+                  {b.name}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-      <PartnerMarquee />
+      </section>
     </>
   );
 }

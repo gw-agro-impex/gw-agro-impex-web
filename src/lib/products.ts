@@ -20,6 +20,8 @@ export type Product = {
   name: string;
   fullTitle: string;
   model?: string;
+  brand: string;
+  hp?: number;
   category: Category;
   image: string;
   shortDesc: string;
@@ -49,6 +51,7 @@ export const products: Product[] = [
     name: "Caterpillar 323D3",
     fullTitle: "Brand new Caterpillar 323D3",
     model: "Caterpillar 323D3 Hydraulic Excavator",
+    brand: "Caterpillar",
     category: "Excavators",
     image: "/products/cat-323d3.jpg",
     shortDesc:
@@ -74,6 +77,7 @@ export const products: Product[] = [
     name: "Caterpillar 320GC",
     fullTitle: "Brand new Caterpillar 320GC",
     model: "Caterpillar 320GC",
+    brand: "Caterpillar",
     category: "Excavators",
     image: "/products/cat-320gc.jpg",
     shortDesc:
@@ -100,6 +104,7 @@ export const products: Product[] = [
     name: "JCB 3CX Pro",
     fullTitle: "Brand New JCB 3CX PRO",
     model: "JCB 3CX Pro (Hammer & Bi-Directional Pipework Fitted)",
+    brand: "JCB",
     category: "Backhoe / Wheel Loader",
     image: "/products/jcb-3cx-pro.jpg",
     shortDesc:
@@ -121,6 +126,7 @@ export const products: Product[] = [
     slug: "jcb-3dx-plus-super",
     name: "JCB 3DX Plus / Super",
     fullTitle: "Brand new JCB 3DX Plus / Super (2WD / 4WD)",
+    brand: "JCB",
     category: "Backhoe / Wheel Loader",
     image: "/products/jcb-3dx-plus-super.jpg",
     shortDesc:
@@ -156,6 +162,7 @@ export const products: Product[] = [
     name: "Caterpillar 424 Backhoe",
     fullTitle: "Brand new Caterpillar 424 4WD Backhoe",
     model: "Caterpillar 424 4WD Backhoe Loader",
+    brand: "Caterpillar",
     category: "Backhoe / Wheel Loader",
     image: "/products/cat-424-backhoe.jpg",
     shortDesc:
@@ -181,6 +188,8 @@ export const products: Product[] = [
     slug: "jd-5130m",
     name: "John Deere 5130M",
     fullTitle: "Brand new John Deere 5130M",
+    brand: "John Deere",
+    hp: 130,
     category: "Tractors | Attachments",
     image: "/products/jd-5130m.jpg",
     shortDesc:
@@ -198,6 +207,8 @@ export const products: Product[] = [
     slug: "jd-5075e",
     name: "John Deere 5075E PowerTech",
     fullTitle: "Brand new John Deere 5075E PowerTech",
+    brand: "John Deere",
+    hp: 75,
     category: "Tractors | Attachments",
     image: "/products/jd-5075e.jpg",
     shortDesc:
@@ -215,6 +226,8 @@ export const products: Product[] = [
     slug: "jd-5405",
     name: "John Deere 5405",
     fullTitle: "Brand New John Deere 5405 / 5405 AC Cabin",
+    brand: "John Deere",
+    hp: 63,
     category: "Tractors | Attachments",
     image: "/products/jd-5405.jpg",
     shortDesc:
@@ -232,6 +245,8 @@ export const products: Product[] = [
     slug: "jd-5210",
     name: "John Deere 5210",
     fullTitle: "Brand new John Deere 5210",
+    brand: "John Deere",
+    hp: 50,
     category: "Tractors | Attachments",
     image: "/products/jd-5210.jpg",
     shortDesc:
@@ -248,6 +263,8 @@ export const products: Product[] = [
     slug: "mf-245-di",
     name: "Massey Ferguson MF 245 DI",
     fullTitle: "Brand new Massey Ferguson MF 245 DI",
+    brand: "Massey Ferguson",
+    hp: 46,
     category: "Tractors | Attachments",
     image: "/products/mf-245-di.jpg",
     shortDesc:
@@ -263,6 +280,8 @@ export const products: Product[] = [
     slug: "mf-241-di",
     name: "Massey Ferguson MF 241 DI",
     fullTitle: "Brand new Massey Ferguson MF 241 DI",
+    brand: "Massey Ferguson",
+    hp: 42,
     category: "Tractors | Attachments",
     image: "/products/mf-241-di.jpg",
     shortDesc:
@@ -278,6 +297,8 @@ export const products: Product[] = [
     slug: "mf-6028",
     name: "Massey Ferguson MF 6028",
     fullTitle: "Brand new Massey Ferguson MF 6028",
+    brand: "Massey Ferguson",
+    hp: 28,
     category: "Tractors | Attachments",
     image: "/products/mf-6028.jpg",
     shortDesc:
@@ -293,6 +314,8 @@ export const products: Product[] = [
     slug: "kubota-l4508",
     name: "Kubota-L4508",
     fullTitle: "Brand new Kubota L4508",
+    brand: "Kubota",
+    hp: 45,
     category: "Tractors | Attachments",
     image: "/products/kubota-l4508.jpg",
     shortDesc:
@@ -323,6 +346,8 @@ export const products: Product[] = [
     slug: "nh-workmaster-105",
     name: "New Holland WORKMASTER 105",
     fullTitle: "Brand New New Holland WORKMASTER™ 105 / 105 (AC Cabin)",
+    brand: "New Holland",
+    hp: 105,
     category: "Tractors | Attachments",
     image: "/products/nh-workmaster-105.jpg",
     shortDesc:
@@ -343,6 +368,7 @@ export const products: Product[] = [
     name: "Bobcat S450",
     fullTitle: "Brand new Bobcat S450",
     model: "Bobcat S450 Skid Steer Loader",
+    brand: "Bobcat",
     category: "Skid Steer",
     image: "/products/bobcat-s450.jpg",
     shortDesc:
@@ -368,111 +394,128 @@ export const products: Product[] = [
     name: "Bobcat S130",
     fullTitle: "Brand new Bobcat S130",
     model: "Bobcat S130 Skid Steer Loader",
+    brand: "Bobcat",
     category: "Skid Steer",
     image: "/products/bobcat-s130.jpg",
     shortDesc:
       "Nimble compact skid steer loader designed for tight-space material handling and site work.",
   },
+
   // ─── Soil Compactors ─────────────────────────────────────────────────────
   {
     slug: "hamm-311",
     name: "Hamm 311",
     fullTitle: "Brand new Hamm 311",
     model: "Hamm 311 Soil Compactor",
+    brand: "Hamm",
     category: "Soil Compactors",
     image: "/products/hamm-311.jpg",
-    shortDesc: "Powerful soil compactor designed for heavy-duty applications.",
+    shortDesc: "Heavy single-drum vibratory soil compactor for road and earthwork compaction.",
   },
   {
     slug: "hamm-hd99",
     name: "Hamm HD99",
     fullTitle: "Brand new Hamm HD99",
     model: "Hamm HD99 Soil Compactor",
+    brand: "Hamm",
     category: "Soil Compactors",
     image: "/products/hamm-hd99.jpg",
-    shortDesc: "Powerful soil compactor designed for heavy-duty applications.",
+    shortDesc: "Double-drum tandem roller built for precision asphalt compaction on road projects.",
   },
   {
     slug: "hamm-311d",
     name: "Hamm 311D",
     fullTitle: "Brand new Hamm 311D",
     model: "Hamm 311D Soil Compactor",
+    brand: "Hamm",
     category: "Soil Compactors",
     image: "/products/hamm-311d.jpg",
-    shortDesc: "Powerful soil compactor designed for heavy-duty applications.",
+    shortDesc: "High-performance single-drum compactor with oscillation technology for deep soil compaction.",
   },
+
   // ─── Mini Excavators ─────────────────────────────────────────────────────
   {
     slug: "hyundai-hx35-az",
     name: "Hyundai HX35-AZ",
     fullTitle: "Brand new Hyundai HX35-AZ",
     model: "Hyundai HX35-AZ Mini Excavator",
+    brand: "Hyundai",
     category: "Mini Excavators",
     image: "/products/hyundai-hx35-az.jpg",
-    shortDesc: "Powerful mini excavator designed for heavy-duty applications.",
+    shortDesc: "Compact zero-tail swing mini excavator ideal for tight urban jobsites and restricted access areas.",
   },
   {
     slug: "hitachi-zx-70",
     name: "Hitachi ZX-70",
     fullTitle: "Brand new Hitachi ZX-70",
     model: "Hitachi ZX-70 Mini Excavator",
+    brand: "Hitachi",
     category: "Mini Excavators",
     image: "/products/hitachi-zx-70.jpg",
-    shortDesc: "Powerful mini excavator designed for heavy-duty applications.",
+    shortDesc: "7-tonne class mini excavator with strong digging force and superior fuel efficiency for compact jobsites.",
   },
   {
     slug: "komatsu-pc-71",
     name: "Komatsu PC-71",
     fullTitle: "Brand new Komatsu PC-71",
     model: "Komatsu PC-71 Mini Excavator",
+    brand: "Komatsu",
     category: "Mini Excavators",
     image: "/products/komatsu-pc71.jpg",
-    shortDesc: "Powerful mini excavator designed for heavy-duty applications.",
+    shortDesc: "Versatile 7-tonne mini excavator combining Komatsu reliability with excellent reach and digging performance.",
   },
+
   // ─── Trucks ─────────────────────────────────────────────────────────
   {
     slug: "cat-777",
     name: "Caterpillar 777",
     fullTitle: "Brand new Caterpillar 777",
     model: "Caterpillar 777 Truck",
+    brand: "Caterpillar",
     category: "Trucks",
     image: "/products/cat-777.jpg",
-    shortDesc: "Powerful truck designed for heavy-duty applications.",
+    shortDesc: "100-tonne class off-highway mining truck engineered for maximum payload and low cost-per-tonne hauling.",
   },
   {
     slug: "komatsu-785",
     name: "Komatsu 785",
     fullTitle: "Brand new Komatsu 785",
     model: "Komatsu 785 Truck",
+    brand: "Komatsu",
     category: "Trucks",
     image: "/products/komatsu-pc785.jpg",
-    shortDesc: "Powerful truck designed for heavy-duty applications.",
+    shortDesc: "Large off-highway mining dump truck with advanced cab comfort and superior payload capacity.",
   },
   {
     slug: "komatsu-hd465-7r",
     name: "Komatsu HD465-7R",
     fullTitle: "Brand new Komatsu HD465-7R",
     model: "Komatsu HD465-7R Truck",
+    brand: "Komatsu",
     category: "Trucks",
     image: "/products/komatsu-hd465-7r.jpg",
-    shortDesc: "Powerful truck designed for heavy-duty applications.",
+    shortDesc: "Proven articulated dump truck designed for high-volume quarry and mining hauling applications.",
   },
+
   // ─── Motor Graders ─────────────────────────────────────────────────────
   {
     slug: "cat-120k",
     name: "Caterpillar 120K",
     fullTitle: "Brand new Caterpillar 120K",
     model: "Caterpillar 120K Motor Grader",
+    brand: "Caterpillar",
     category: "Motor Graders",
     image: "/products/cat-120k.jpg",
-    shortDesc: "Powerful motor grader designed for heavy-duty applications.",
+    shortDesc: "Mid-size motor grader with Cat C7 engine delivering precise grading for roads, airstrips, and large sites.",
   },
+
   // ─── Generators / Engine ────────────────────────────────────────────────────
   {
     slug: "cat-3512b-generator",
     name: "Caterpillar 3512B Generator",
     fullTitle: "Caterpillar 3512B engine coupled with LS CAT alternator",
     model: "Caterpillar 3512B 1500 kVA Containerised DG Set",
+    brand: "Caterpillar",
     category: "Generators / Engine",
     image: "/products/cat-3512b-generator.jpg",
     shortDesc:
@@ -503,6 +546,10 @@ export const sortedProducts = [...products].sort((a, b) => {
   ];
   return order.indexOf(a.category) - order.indexOf(b.category);
 });
+
+export const productBrands: string[] = [
+  ...new Set(sortedProducts.map((p) => p.brand)),
+].sort();
 
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);

@@ -273,6 +273,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: BASE, changeFrequency: "weekly", priority: 1.0 },
     { url: `${BASE}/products`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/about`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/contact`, changeFrequency: "monthly", priority: 0.7 },
     ...productUrls,
   ];
@@ -363,8 +364,8 @@ After deploying all SEO changes:
 
 ### Phase 1 — Technical Foundation
 - [x] `public/robots.txt`
-- [x] `src/app/sitemap.ts`
-- [ ] `public/og-image.jpg` (1200×630) — needs to be created as an image asset
+- [x] `src/app/sitemap.ts` — includes `/`, `/about`, `/products`, `/contact`, all product slugs
+- [x] `public/og-image.jpg` (1200×630)
 - [x] `metadataBase` + `robots` in `layout.tsx`
 - [x] Fix home page OG tags (`page.tsx`)
 - [x] Fix products page title + OG tags (`products/page.tsx`)
@@ -380,12 +381,15 @@ After deploying all SEO changes:
 ### Phase 3 — Social Sharing
 - [x] OG image, url, locale on every `page.tsx`
 - [x] Twitter image on every `page.tsx`
-- [ ] `public/apple-touch-icon.png` + icon reference in `layout.tsx` — needs image asset
+- [x] `public/apple-touch-icon.png` + icon reference in `layout.tsx`
 
 ### Phase 4 — Content & URL Quality
 - [x] Fix slug case on 3 products (`hyundai-hx35-az`, `hitachi-zx-70`, `komatsu-pc-71`)
 - [ ] Add `description` field to ~15 sparse products
 - [ ] Rewrite duplicate `shortDesc` copy on 10+ products
-- [x] Category filter writes to URL query param (`?category=Tractors`) — uses `useSearchParams` + `router.push`; `Suspense` boundary added in `products/page.tsx`
-- [ ] Product image alt text audit — descriptive text on all cards
-- [ ] Replace `<img>` with Next.js `<Image>` in product cards and detail page
+- [x] Category + brand + HP range filters write to URL query params — uses `useSearchParams` + `router.push`; `Suspense` boundary in `products/page.tsx`
+- [x] Product image alt text — `"{Name} — {Category} for export"` on all cards and detail page
+- [x] Replace `<img>` with Next.js `<Image>` in ProductCard + ProductDetailContent (auto WebP, lazy-load, responsive srcset, `priority` on LCP image)
+
+### New Pages Added (post-initial audit)
+- [x] `/about` page — `src/app/about/page.tsx` with full metadata + OG/Twitter tags; added to sitemap
